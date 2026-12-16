@@ -1,0 +1,4 @@
+- :id: 01a27fa92309, en
+- :us: When an anomaly occurs, the **outcome** of executing sagas concurrently is different if they were executed **serially**.
+- :ru: outcome - результат, исход
+- :ru: serially - последовательно
