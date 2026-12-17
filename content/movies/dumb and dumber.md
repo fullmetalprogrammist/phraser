@@ -19,10 +19,10 @@ title: "Dumb and dumber"
 
 
 - :id: 01a27fa7e355, en-ru, ru
-- :globe_with_meridians: You just tell me where to sign, bud.
-- :ru: Ты только скажи мне, где подписать, приятель!
-- :globe_with_meridians: Right on my ass after you kiss it!
-- :ru: Прямо у меня на жопе, после того как поцелуешь ее!
+- :globe_with_meridians: - You just tell me where to sign, bud.
+- :ru: - Ты только скажи мне, где подписать, приятель!
+- :globe_with_meridians: - Right on my ass after you kiss it!
+- :ru: - Прямо у меня на жопе, после того как поцелуешь ее!
 
 
 

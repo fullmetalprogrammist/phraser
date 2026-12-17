@@ -242,25 +242,31 @@ function renderBody(el, card) {
     return;
   }
 
-  // Фразы
-  const lang = card.lang || {};
-  const source = lang.source;
-  const target = lang.target;
-  const shown = ui.flipped ? target : (lang.default || source);
+    // Фразы
+    const lang = card.lang || {};
+    const source = lang.source;
+    const target = lang.target;
 
-  const phrases = card.phrases || [];
-  if (phrases.length === 0) {
-    body.innerHTML = '<p class="phrase-ru">Нет фраз</p>';
-    return;
-  }
+    // Какая сторона показывается изначально
+    const initialSide = (lang.default === target) ? target : source;
+    // Противоположная сторона
+    const oppositeSide = (initialSide === source) ? target : source;
 
-  for (const phrase of phrases) {
-    const p = document.createElement('p');
-    const text = phrase[shown] || phrase[source] || phrase[target] || '';
-    p.textContent = text;
-    p.className = shown === source ? 'phrase-en' : 'phrase-ru';
-    body.appendChild(p);
-  }
+    const shown = ui.flipped ? oppositeSide : initialSide;
+
+    const phrases = card.phrases || [];
+    if (phrases.length === 0) {
+        body.innerHTML = '<p class="phrase-ru">Нет фраз</p>';
+        return;
+    }
+
+    for (const phrase of phrases) {
+        const p = document.createElement('p');
+        const text = phrase[shown] || phrase[source] || phrase[target] || '';
+        p.textContent = text;
+        p.className = shown === source ? 'phrase-en' : 'phrase-ru';
+        body.appendChild(p);
+    }
 }
 
 function updateViewButtons(el, cardId) {
