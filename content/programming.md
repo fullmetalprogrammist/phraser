@@ -1,4 +1,18 @@
-- :id: 01a27fa92309, en
-- :us: When an anomaly occurs, the **outcome** of executing sagas concurrently is different if they were executed **serially**.
-- :ru: outcome - результат, исход
-- :ru: serially - последовательно
+---
+title: "Программирование"
+---
+
+
+
+- :id: 01a27fa92309, en-ru, en
+- :globe_with_meridians: When an anomaly occurs, the outcome of executing sagas concurrently is different if they were executed serially.
+- :ru: Когда возникает аномалия, результат конкурентного выполнения саг не такой, как если бы они выполнялись последовательно.
+- :ab: outcome - результат, исход
+- :ab: serially - последовательно
+> - Здесь можно написать какие-нибудь дополнительные объяснения к словам / выражениям.
+> - Если простого перевода не достаточно и требуется дополнительный контекст - это идеальное место, чтобы разместить всю нужную дополнительную информацию.
+
+
+
+---
+

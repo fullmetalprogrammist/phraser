@@ -1,0 +1,95 @@
+{
+  "topics": {
+    "id": "content",
+    "title": "content",
+    "type": "folder",
+    "children": [
+      {
+        "id": "content/movies",
+        "title": "movies",
+        "type": "folder",
+        "children": [
+          {
+            "id": "content/movies/dumb and dumber.md",
+            "title": "Dumb and dumber",
+            "type": "file",
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "content/programming.md",
+        "title": "Программирование",
+        "type": "file",
+        "children": []
+      }
+    ]
+  },
+  "card": [
+    {
+      "id": "01a27fa3e4cf",
+      "lang": {
+        "source": "en",
+        "target": "ru",
+        "default": "ru"
+      },
+      "phrases": [
+        {
+          "en": "- We used to be best friends.",
+          "ru": "- Мы были лучшими друзьями."
+        },
+        {
+          "en": "- Yeah, until he turned into a backstabber.",
+          "ru": "- Да, пока он не превратился в предателя."
+        },
+        {
+          "en": "- Me a backstabber? You got a lot of nerve.",
+          "ru": "- Я предатель? Ну и наглость!"
+        }
+      ],
+      "dictionary": [],
+      "commentary": []
+    },
+    {
+      "id": "01a27fa7e355",
+      "lang": {
+        "source": "en",
+        "target": "ru",
+        "default": "ru"
+      },
+      "phrases": [
+        {
+          "en": "You just tell me where to sign, bud.",
+          "ru": "Ты только скажи мне, где подписать, приятель!"
+        },
+        {
+          "en": "Right on my ass after you kiss it!",
+          "ru": "Прямо у меня на жопе, после того как поцелуешь ее!"
+        }
+      ],
+      "dictionary": [],
+      "commentary": []
+    },
+    {
+      "id": "01a27fa92309",
+      "lang": {
+        "source": "en",
+        "target": "ru",
+        "default": "en"
+      },
+      "phrases": [
+        {
+          "en": "When an anomaly occurs, the **outcome** of executing sagas concurrently is different if they were executed **serially**.",
+          "ru": "Когда возникает аномалия, результат конкурентного выполнения саг не такой, как если бы они выполнялись последовательно."
+        }
+      ],
+      "dictionary": [
+        "outcome - результат, исход",
+        "serially - последовательно"
+      ],
+      "commentary": [
+        "Здесь можно написать какие-нибудь дополнительные объяснения к словам / выражениям."
+      ]
+    }
+  ]
+}
