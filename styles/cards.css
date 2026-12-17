@@ -85,10 +85,80 @@ body {
 
 .card-body p { margin: 0 0 8px 0; }
 .card-body p:last-child { margin-bottom: 0; }
-.card-body .phrase-en { font-weight: 600; color: #1f241d; }
+.card-body .phrase-en { color: #1f241d; }
 .card-body .phrase-ru { color: #5a5f50; }
 .card-body ul { margin: 0; padding-left: 20px; }
 .card-body li { margin-bottom: 6px; }
+
+/* Кнопка озвучки фразы */
+.phrase-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0 0 8px 0;
+}
+
+.phrase-row:last-child {
+    margin-bottom: 0;
+}
+
+.phrase-row .phrase-text {
+    flex: 1 1 auto;
+    margin: 0;
+}
+
+.btn-speak {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 2px;
+    border-radius: 6px;
+    color: #7a6f58;
+    transition: background 0.15s ease, color 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn-speak:hover {
+    background: rgba(0, 0, 0, 0.06);
+    color: #1f241d;
+}
+
+.btn-speak .material-icons {
+    font-size: 18px;
+}
+
+.btn-speak.speaking {
+    color: #c96a44;
+}
+
+/* Кнопка «Перевести в Google» */
+.btn-translate {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 2px;
+    border-radius: 6px;
+    color: #7a6f58;
+    transition: background 0.15s ease, color 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn-translate:hover {
+    background: rgba(0, 0, 0, 0.06);
+    color: #1f241d;
+}
+
+.btn-translate .material-icons {
+    font-size: 18px;
+}
 
 .card-controls {
     display: flex;
@@ -162,75 +232,6 @@ body {
     border-color: #c96a44;
 }
 
-/* Кнопка озвучки фразы */
-.phrase-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    margin: 0 0 8px 0;
-}
-
-.phrase-row:last-child {
-    margin-bottom: 0;
-}
-
-.phrase-row .phrase-text {
-    flex: 1 1 auto;
-    margin: 0;
-}
-
-.btn-speak {
-    flex: 0 0 auto;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    padding: 2px;
-    border-radius: 6px;
-    color: #7a6f58;
-    transition: background 0.15s ease, color 0.15s ease;
-    -webkit-tap-highlight-color: transparent;
-}
-
-.btn-speak:hover {
-    background: rgba(0, 0, 0, 0.06);
-    color: #1f241d;
-}
-
-.btn-speak .material-icons {
-    font-size: 18px;
-}
-
-.btn-speak.speaking {
-    color: #c96a44;
-}
-
-/* Кнопка «Перевести в Google» */
-.btn-translate {
-    flex: 0 0 auto;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    padding: 2px;
-    border-radius: 6px;
-    color: #7a6f58;
-    transition: background 0.15s ease, color 0.15s ease;
-    -webkit-tap-highlight-color: transparent;
-}
-
-.btn-translate:hover {
-    background: rgba(0, 0, 0, 0.06);
-    color: #1f241d;
-}
-
-.btn-translate .material-icons {
-    font-size: 18px;
-}
 
 /* ============================================================
    НИЖНЕЕ МЕНЮ
@@ -241,16 +242,20 @@ body {
     left: 0;
     right: 0;
     bottom: 0;
+    padding: 0;
+    background: #ffffff;
+    border-top: 1px solid #e5e7eb;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.04);
+    z-index: 100;
+}
+
+.bottom-menu-scroll {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
     padding: 10px 16px;
-    background: #ffffff;
-    border-top: 1px solid #e5e7eb;
-    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.04);
     flex-wrap: wrap;
-    z-index: 100;
 }
 
 .bottom-menu-section {
@@ -300,4 +305,185 @@ body {
     color: #9ca3af;
     font-size: 15px;
     padding: 40px 16px;
+}
+
+
+/* ============================================================
+   АДАПТИВНОСТЬ
+   ============================================================ */
+
+/* Планшеты и узкие десктопы */
+@media (max-width: 768px) {
+    .cards-container {
+        gap: 40px;
+        margin: 16px auto;
+        padding: 0 12px;
+    }
+
+    .card-body {
+        font-size: 16px;
+        padding: 14px;
+    }
+
+    .card-controls {
+        padding: 8px 14px;
+    }
+
+    .card-header {
+        padding: 10px 14px;
+    }
+}
+
+/* Мобильные телефоны */
+/* Мобильные телефоны */
+@media (max-width: 520px) {
+    body {
+        padding-bottom: 64px;
+    }
+
+    .cards-container {
+        gap: 24px;
+        margin: 12px auto;
+        padding: 0 8px;
+    }
+
+    .card {
+        border-radius: 10px;
+    }
+
+    .card-header {
+        padding: 10px 12px;
+    }
+
+    .card-topic {
+        font-size: 12px;
+        letter-spacing: 0.3px;
+    }
+
+    .card-last-review {
+        font-size: 11px;
+    }
+
+    .card-body {
+        font-size: 16px;
+        line-height: 1.5;
+        padding: 12px;
+    }
+
+    .phrase-row { gap: 6px; }
+    .btn-speak, .btn-translate { padding: 4px; }
+    .btn-speak .material-icons,
+    .btn-translate .material-icons { font-size: 20px; }
+
+    .card-controls {
+        padding: 8px 12px;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+    .card-controls-left, .card-controls-right { gap: 6px; }
+    .btn-icon { padding: 8px; }
+    .btn-icon .material-icons { font-size: 22px; }
+
+    /* ---------- Нижнее меню: всё в одну строку, без прокрутки ---------- */
+
+    .bottom-menu-scroll {
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        gap: 6px;
+        padding: 6px 8px;
+        overflow-x: visible;
+    }
+
+    .bottom-menu-section {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        gap: 4px;
+    }
+
+    .bottom-menu select,
+    .bottom-menu input[type="number"] {
+        font-size: 13px;
+        padding: 5px 6px;
+        min-height: 32px;
+        border-radius: 6px;
+    }
+
+    .filter-section input[type="number"] {
+        width: 52px;
+    }
+
+    .card-counter {
+        font-size: 12px;
+    }
+
+    .bottom-menu .btn-icon {
+        padding: 6px;
+        border-radius: 6px;
+    }
+
+    .bottom-menu .btn-icon .material-icons {
+        font-size: 20px;
+    }
+}
+
+/* Очень узкие экраны */
+@media (max-width: 360px) {
+    .card-body {
+        font-size: 15px;
+    }
+
+    .card-topic {
+        font-size: 11px;
+    }
+
+    .bottom-menu-scroll {
+        padding: 4px 6px;
+        gap: 4px;
+    }
+
+    .bottom-menu select,
+    .bottom-menu input[type="number"] {
+        font-size: 12px;
+        padding: 4px 5px;
+        min-height: 28px;
+    }
+
+    .bottom-menu .btn-icon {
+        padding: 5px;
+    }
+
+    .bottom-menu .btn-icon .material-icons {
+        font-size: 18px;
+    }
+
+    .card-counter {
+        font-size: 11px;
+    }
+
+    .filter-section input[type="number"] {
+        width: 44px;
+    }
+}
+
+/* Очень узкие экраны */
+@media (max-width: 360px) {
+    .card-body {
+        font-size: 15px;
+    }
+
+    .card-topic {
+        font-size: 11px;
+    }
+
+    .bottom-menu-scroll {
+        padding: 6px 8px;
+        gap: 8px;
+    }
+
+    .bottom-menu select,
+    .bottom-menu input[type="number"] {
+        font-size: 14px;
+        padding: 6px 8px;
+        min-height: 36px;
+    }
 }

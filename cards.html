@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Phraser</title>
     <link rel="stylesheet" href="/phraser/styles/cards.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
@@ -42,53 +44,49 @@
 
     <!-- Нижнее меню -->
     <div class="bottom-menu">
-        <div class="bottom-menu-section">
-            <button id="btn-home" class="btn-icon" title="Домой">
-                <span class="material-icons">home</span>
-            </button>
-        </div>
+        <div class="bottom-menu-scroll">
+            <div class="bottom-menu-section">
+                <button id="btn-home" class="btn-icon" title="Домой">
+                    <span class="material-icons">home</span>
+                </button>
+            </div>
 
-        <div class="bottom-menu-section">
-            <select id="display-mode">
-                <option value="order">По порядку</option>
-                <option value="review-time">По времени повторения</option>
-                <option value="unlearned">Не изученные</option>
-                <option value="days">По давности</option>
-            </select>
-        </div>
+            <div class="bottom-menu-section">
+                <select id="display-mode">
+                    <option value="order">По порядку</option>
+                    <option value="review-time">По времени повторения</option>
+                    <option value="unlearned">Не изученные</option>
+                    <option value="days">По давности</option>
+                </select>
+            </div>
 
-        <div class="bottom-menu-section filter-section" id="filter-section" hidden>
-            <select id="interval-select">
-                <option value="">— интервал —</option>
-                <optgroup label="">
+            <div class="bottom-menu-section filter-section" id="filter-section" hidden>
+                <select id="interval-select">
+                    <option value="">— интервал —</option>
                     <option value="today">Сегодня</option>
                     <option value="yesterday">Вчера</option>
                     <option value="day_before_yesterday">Позавчера</option>
                     <option value="three_days_ago">Три дня назад</option>
-                </optgroup>
-                <optgroup label="">
                     <option value="last_week">На прошлой неделе</option>
                     <option value="two_weeks_ago">Две недели назад</option>
-                </optgroup>
-                <optgroup label="">
                     <option value="month_ago">Месяц назад</option>
                     <option value="two_months_ago">Два месяца назад</option>
-                </optgroup>
-            </select>
-            <input id="filter-days" type="number" min="1" step="1" placeholder="Дней">
-            <button id="btn-apply-filter" class="btn-icon" title="Применить фильтр">
-                <span class="material-icons">filter_alt</span>
-            </button>
-        </div>
+                </select>
+                <input id="filter-days" type="number" min="1" step="1" placeholder="Дней">
+                <button id="btn-apply-filter" class="btn-icon" title="Применить фильтр">
+                    <span class="material-icons">filter_alt</span>
+                </button>
+            </div>
 
-        <div class="bottom-menu-section">
-            <span id="card-counter" class="card-counter">0 / 0</span>
-        </div>
+            <div class="bottom-menu-section">
+                <span id="card-counter" class="card-counter">0 / 0</span>
+            </div>
 
-        <div class="bottom-menu-section">
-            <button id="btn-clear-meta" class="btn-icon" title="Удалить метаинформацию">
-                <span class="material-icons">delete</span>
-            </button>
+            <div class="bottom-menu-section">
+                <button id="btn-clear-meta" class="btn-icon" title="Удалить метаинформацию">
+                    <span class="material-icons">delete</span>
+                </button>
+            </div>
         </div>
     </div>
 

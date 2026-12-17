@@ -218,3 +218,118 @@ body {
     padding: 8px 12px;
     margin: 0;
 }
+
+
+
+/* ============================================================
+   АДАПТИВНОСТЬ
+   ============================================================ */
+
+/* Планшеты и узкие десктопы */
+@media (max-width: 768px) {
+    .container {
+        padding: 16px 12px 24px;
+    }
+
+    #topics-title {
+        font-size: 1.2em;
+    }
+
+    #topics {
+        max-width: 100%;
+    }
+
+    .topics-list a {
+        padding: 6px 10px 6px 8px;
+    }
+
+    .topics-list .topics-list {
+        margin-left: 20px;
+    }
+
+    .topics-list .topics-list > li::before {
+        left: -20px;
+        width: 20px;
+    }
+}
+
+/* Мобильные телефоны */
+@media (max-width: 520px) {
+    .container {
+        padding: 12px 8px 20px;
+    }
+
+    #topics-title {
+        font-size: 1.1em;
+        margin-bottom: 12px;
+    }
+
+    #topics {
+        padding: 4px 0;
+        border-radius: 6px;
+    }
+
+    /* Ссылки: чуть крупнее для тапа, но не «жирно» */
+    .topics-list a {
+        gap: 6px;
+        padding: 8px 10px 8px 8px;
+        font-size: 0.95em;
+        /* на мобильном лучше разрешить перенос длинных названий,
+           чем обрезать их многоточием */
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+        word-break: break-word;
+    }
+
+    .topics-list a::before {
+        font-size: 18px;
+    }
+
+    /* Кнопка сворачивания — крупнее для пальца */
+    .topics-list .toggle-btn {
+        width: 32px;
+        height: 32px;
+    }
+
+    .topics-list .toggle-btn .material-icons {
+        font-size: 22px;
+    }
+
+    /* Вложенность: уменьшаем шаг, чтобы глубокие уровни не уезжали за экран */
+    .topics-list .topics-list {
+        margin-left: 16px;
+    }
+
+    .topics-list .topics-list > li::before {
+        left: -16px;
+        top: 20px;
+        width: 16px;
+    }
+}
+
+/* Очень узкие экраны */
+@media (max-width: 360px) {
+    .topics-list a {
+        font-size: 0.9em;
+        padding: 7px 8px 7px 6px;
+    }
+
+    .topics-list .topics-list {
+        margin-left: 12px;
+    }
+
+    .topics-list .topics-list > li::before {
+        left: -12px;
+        width: 12px;
+    }
+
+    .topics-list .toggle-btn {
+        width: 28px;
+        height: 28px;
+    }
+
+    .topics-list .toggle-btn .material-icons {
+        font-size: 20px;
+    }
+}
