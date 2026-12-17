@@ -207,6 +207,31 @@ body {
     color: #c96a44;
 }
 
+/* Кнопка «Перевести в Google» */
+.btn-translate {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 2px;
+    border-radius: 6px;
+    color: #7a6f58;
+    transition: background 0.15s ease, color 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn-translate:hover {
+    background: rgba(0, 0, 0, 0.06);
+    color: #1f241d;
+}
+
+.btn-translate .material-icons {
+    font-size: 18px;
+}
+
 /* ============================================================
    НИЖНЕЕ МЕНЮ
    ============================================================ */

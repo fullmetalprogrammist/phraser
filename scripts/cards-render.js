@@ -163,6 +163,42 @@ if (window.speechSynthesis) {
 
 
 // ============================================================
+// GOOGLE TRANSLATE
+// ============================================================
+
+// Возвращает выделенный текст, если выделение находится внутри элемента el.
+// Иначе — пустую строку.
+function getSelectedTextWithin(el) {
+  const sel = window.getSelection();
+  if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return '';
+  const range = sel.getRangeAt(0);
+  // Проверяем, что и начало, и конец выделения лежат внутри el
+  if (!el.contains(range.startContainer) || !el.contains(range.endContainer)) return '';
+  const text = sel.toString().trim();
+  return text;
+}
+
+// Открывает новую вкладку Google Translate с заданным текстом и языком.
+// speechLang — код языка текста (source или target, в зависимости от стороны).
+function openInGoogleTranslate(text, langCode) {
+  const from = (langCode || 'auto').toLowerCase();
+  // Google Translate принимает sl=auto|en|ru|..., а tl — целевой язык.
+  // Целевой язык в карточке — противоположный текущему:
+  // если озвучиваем/показываем source (en), переводим в target (ru),
+  // и наоборот.
+  const allLangs = Object.keys(SPEECH_LANG_MAP);
+  const fromCode = from.split('-')[0];
+  const toCode = allLangs.find(c => c !== fromCode) || 'en';
+
+  const url = 'https://translate.google.com/?sl=' + encodeURIComponent(fromCode) +
+              '&tl=' + encodeURIComponent(toCode) +
+              '&text=' + encodeURIComponent(text) +
+              '&op=translate';
+  window.open(url, '_blank', 'noopener,noreferrer');
+}
+
+
+// ============================================================
 // ПРЕДНАСТРОЕННЫЕ ИНТЕРВАЛЫ
 // [from, to) — полуоткрытый интервал по d = calendarDaysAgo(ts)
 // ============================================================
@@ -407,28 +443,42 @@ function renderBody(el, card) {
     return;
   }
 
-  for (const phrase of phrases) {
-    const row = document.createElement('div');
-    row.className = 'phrase-row';
+    for (const phrase of phrases) {
+        const row = document.createElement('div');
+        row.className = 'phrase-row';
 
-    const p = document.createElement('p');
-    p.className = 'phrase-text ' + (shown === source ? 'phrase-en' : 'phrase-ru');
-    p.textContent = phrase[shown] || phrase[source] || phrase[target] || '';
-    row.appendChild(p);
+        const p = document.createElement('p');
+        p.className = 'phrase-text ' + (shown === source ? 'phrase-en' : 'phrase-ru');
+        p.textContent = phrase[shown] || phrase[source] || phrase[target] || '';
+        row.appendChild(p);
 
-    const text = phrase[shown] || phrase[source] || phrase[target] || '';
-    if (text) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'btn-speak';
-      btn.title = 'Озвучить';
-      btn.innerHTML = '<span class="material-icons">volume_up</span>';
-      btn.addEventListener('click', () => speak(text, speechLang, btn));
-      row.appendChild(btn);
+        const text = phrase[shown] || phrase[source] || phrase[target] || '';
+        if (text) {
+            const speakBtn = document.createElement('button');
+            speakBtn.type = 'button';
+            speakBtn.className = 'btn-speak';
+            speakBtn.title = 'Озвучить';
+            speakBtn.innerHTML = '<span class="material-icons">volume_up</span>';
+            speakBtn.addEventListener('click', () => speak(text, speechLang, speakBtn));
+            row.appendChild(speakBtn);
+
+            const translateBtn = document.createElement('button');
+            translateBtn.type = 'button';
+            translateBtn.className = 'btn-translate';
+            translateBtn.title = 'Открыть в Google Translate';
+            translateBtn.innerHTML = '<span class="material-icons">translate</span>';
+            translateBtn.addEventListener('click', () => {
+                // Если пользователь выделил фрагмент внутри этой фразы —
+                // отправляем только его, иначе — всю фразу.
+                const selected = getSelectedTextWithin(p);
+                const textToTranslate = selected || text;
+                openInGoogleTranslate(textToTranslate, shown, shown === source ? target : source);
+            });
+            row.appendChild(translateBtn);
+        }
+
+        body.appendChild(row);
     }
-
-    body.appendChild(row);
-  }
 }
 
 function updateViewButtons(el, cardId) {
