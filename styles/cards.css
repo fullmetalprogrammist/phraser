@@ -335,10 +335,10 @@ body {
 }
 
 /* Мобильные телефоны */
-/* Мобильные телефоны */
 @media (max-width: 520px) {
     body {
-        padding-bottom: 64px;
+        /* меню может стать выше (2-3 строки) — увеличиваем отступ */
+        padding-bottom: 120px;
     }
 
     .cards-container {
@@ -370,25 +370,45 @@ body {
         padding: 12px;
     }
 
-    .phrase-row { gap: 6px; }
-    .btn-speak, .btn-translate { padding: 4px; }
+    .phrase-row {
+        gap: 6px;
+    }
+
+    .btn-speak,
+    .btn-translate {
+        padding: 4px;
+    }
+
     .btn-speak .material-icons,
-    .btn-translate .material-icons { font-size: 20px; }
+    .btn-translate .material-icons {
+        font-size: 20px;
+    }
 
     .card-controls {
         padding: 8px 12px;
         flex-wrap: wrap;
         gap: 6px;
     }
-    .card-controls-left, .card-controls-right { gap: 6px; }
-    .btn-icon { padding: 8px; }
-    .btn-icon .material-icons { font-size: 22px; }
 
-    /* ---------- Нижнее меню: всё в одну строку, без прокрутки ---------- */
+    .card-controls-left,
+    .card-controls-right {
+        gap: 6px;
+    }
+
+    .btn-icon {
+        padding: 8px;
+    }
+
+    .btn-icon .material-icons {
+        font-size: 22px;
+    }
+
+    /* ---------- Нижнее меню: перенос на строки, без прокрутки ---------- */
 
     .bottom-menu-scroll {
-        flex-wrap: nowrap;
+        flex-wrap: wrap;
         justify-content: space-between;
+        align-items: center;
         gap: 6px;
         padding: 6px 8px;
         overflow-x: visible;
@@ -428,6 +448,10 @@ body {
 
 /* Очень узкие экраны */
 @media (max-width: 360px) {
+    body {
+        padding-bottom: 140px;
+    }
+
     .card-body {
         font-size: 15px;
     }
@@ -462,28 +486,5 @@ body {
 
     .filter-section input[type="number"] {
         width: 44px;
-    }
-}
-
-/* Очень узкие экраны */
-@media (max-width: 360px) {
-    .card-body {
-        font-size: 15px;
-    }
-
-    .card-topic {
-        font-size: 11px;
-    }
-
-    .bottom-menu-scroll {
-        padding: 6px 8px;
-        gap: 8px;
-    }
-
-    .bottom-menu select,
-    .bottom-menu input[type="number"] {
-        font-size: 14px;
-        padding: 6px 8px;
-        min-height: 36px;
     }
 }
