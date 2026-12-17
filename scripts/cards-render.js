@@ -5,7 +5,7 @@
 // ============================================================
 
 const META_PREFIX = 'phraser:meta:';
-const CARDS_URL = 'cards.json'; // путь к json с карточками — при необходимости поправь
+const CARDS_URL = '/phraser/cards.json';
 
 // ---------- localStorage ----------
 
@@ -60,11 +60,11 @@ function calendarDaysAgo(ts) {
 // ============================================================
 
 const state = {
-  cards: [],          // исходный массив карточек из json
+  cards: [],            // исходный массив карточек из json
   displayMode: 'order', // 'order' | 'review-time' | 'unlearned'
-  filterDays: null,   // null | число (календарных дней)
-  // карточка -> UI-состояние (не в localStorage)
-  ui: new Map(),      // cardId -> { flipped: bool, view: 'phrases'|'dictionary'|'commentary' }
+  filterDays: null,     // null | число (календарных дней)
+  topicFilter: null,    // null | строка (префикс topicId из URL)
+  ui: new Map(),        // cardId -> { flipped, view }
 };
 
 function getUi(cardId) {
@@ -78,8 +78,21 @@ function getUi(cardId) {
 // Фильтрация и сортировка
 // ============================================================
 
+function matchesTopicFilter(card, prefix) {
+  const t = card.topicId;
+  if (typeof t !== 'string') return false;
+  if (t === prefix) return true;
+  const normalized = prefix.endsWith('/') ? prefix : prefix + '/';
+  return t.startsWith(normalized);
+}
+
 function getVisibleCards() {
   let list = state.cards.slice();
+
+  // Фильтр по topicId из URL (префикс с учётом границы сегмента)
+  if (state.topicFilter) {
+    list = list.filter(card => matchesTopicFilter(card, state.topicFilter));
+  }
 
   // Фильтр по давности (календарные дни)
   if (state.filterDays !== null) {
@@ -100,7 +113,7 @@ function getVisibleCards() {
     list.sort((a, b) => {
       const ma = getMeta(a.id);
       const mb = getMeta(b.id);
-      const ta = ma && ma.lastReviewed ? ma.lastReviewed : 0; // не изученные — в начало
+      const ta = ma && ma.lastReviewed ? ma.lastReviewed : 0;
       const tb = mb && mb.lastReviewed ? mb.lastReviewed : 0;
       return ta - tb;
     });
@@ -160,7 +173,7 @@ function buildCardElement(card) {
   el.querySelector('.btn-flip').addEventListener('click', () => {
     const ui = getUi(card.id);
     ui.flipped = !ui.flipped;
-    ui.view = 'phrases'; // при перевороте возвращаемся к фразам
+    ui.view = 'phrases';
     renderBody(el, card);
     updateViewButtons(el, card.id);
   });
@@ -181,10 +194,8 @@ function buildCardElement(card) {
 
   el.querySelector('.btn-learned').addEventListener('click', () => {
     setMeta(card.id, { lastReviewed: Date.now() });
-    // обновляем заголовок
     const m = getMeta(card.id);
     lastReviewEl.textContent = `пред. повтор: ${formatAgo(m.lastReviewed)}`;
-    // если активен фильтр "не изученные" или фильтр по давности — перерисуем список
     if (state.displayMode === 'unlearned' || state.filterDays !== null) {
       render();
     }
@@ -247,8 +258,7 @@ function renderBody(el, card) {
     const p = document.createElement('p');
     const text = phrase[shown] || phrase[source] || phrase[target] || '';
     p.textContent = text;
-    if (shown === source) p.className = 'phrase-en';
-    else p.className = 'phrase-ru';
+    p.className = shown === source ? 'phrase-en' : 'phrase-ru';
     body.appendChild(p);
   }
 }
@@ -277,7 +287,7 @@ function updateCurrentCounter() {
     updateCounter(0, 0);
     return;
   }
-  const top = window.scrollY + 1; // чуть ниже верхней границы
+  const top = window.scrollY + 1;
   let currentIndex = 0;
   for (let i = 0; i < cards.length; i++) {
     const rect = cards[i].getBoundingClientRect();
@@ -339,6 +349,13 @@ document.getElementById('btn-clear-meta').addEventListener('click', () => {
 // ============================================================
 
 async function loadCards() {
+  // читаем ?topicId=... из URL
+  const params = new URLSearchParams(window.location.search);
+  const topicId = params.get('topicId');
+  if (topicId) {
+    state.topicFilter = topicId;
+  }
+
   try {
     const res = await fetch(CARDS_URL);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
