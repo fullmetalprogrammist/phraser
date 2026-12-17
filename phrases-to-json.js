@@ -81,11 +81,13 @@ function parseBlock(block) {
   const lines = block.split(/\r?\n/);
 
   let idLine = null;
-  const globeLines = [];
-  const ruLines = [];
   const abLines = [];
   const quoteLines = [];
   let inQuote = false;
+
+  // Единый список «половинок» в порядке появления в блоке
+  // каждый элемент: { lang: 'source' | 'target', text: string }
+  const phraseTokens = [];
 
   for (const rawLine of lines) {
     const line = rawLine.trim();
@@ -99,14 +101,14 @@ function parseBlock(block) {
 
     const globeMatch = line.match(/^[-*]\s*:globe_with_meridians:\s*(.*)$/);
     if (globeMatch) {
-      globeLines.push(globeMatch[1].trim());
+      phraseTokens.push({ lang: 'source', text: globeMatch[1].trim() });
       inQuote = false;
       continue;
     }
 
     const ruMatch = line.match(/^[-*]\s*:ru:\s*(.*)$/);
     if (ruMatch) {
-      ruLines.push(ruMatch[1].trim());
+      phraseTokens.push({ lang: 'target', text: ruMatch[1].trim() });
       inQuote = false;
       continue;
     }
@@ -141,13 +143,28 @@ function parseBlock(block) {
   const [sourceLang, targetLang] = langPair.split('-').map(s => s.trim());
   if (!cardId || !sourceLang || !targetLang) return null;
 
-  const phraseCount = Math.max(globeLines.length, ruLines.length);
+  // Сборка фраз из последовательности токенов
   const phrases = [];
-  for (let i = 0; i < phraseCount; i++) {
-    const phrase = {};
-    phrase[sourceLang] = globeLines[i] !== undefined ? globeLines[i] : '';
-    phrase[targetLang] = ruLines[i] !== undefined ? ruLines[i] : '';
-    phrases.push(phrase);
+  for (const token of phraseTokens) {
+    if (token.lang === 'source') {
+      // source-строка всегда начинает новую фразу
+      phrases.push({ [sourceLang]: token.text, [targetLang]: '' });
+    } else {
+      // target-строка прикрепляется к последней фразе,
+      // у которой ещё пустой target
+      let attached = false;
+      for (let i = phrases.length - 1; i >= 0; i--) {
+        if (!phrases[i][targetLang]) {
+          phrases[i][targetLang] = token.text;
+          attached = true;
+          break;
+        }
+      }
+      // если все фразы уже имеют перевод — начинаем новую «пустую» с target
+      if (!attached) {
+        phrases.push({ [sourceLang]: '', [targetLang]: token.text });
+      }
+    }
   }
 
   const commentary = [];
