@@ -27,7 +27,7 @@ body {
 .cards-container {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 75px;
     max-width: 720px;
     margin: 24px auto;
     padding: 0 16px;
@@ -35,30 +35,34 @@ body {
 
 
 /* ============================================================
-   КАРТОЧКА
+   КАРТОЧКА — «ШАЛФЕЙ И КИРПИЧ»
    ============================================================ */
 
 .card {
-    background: #ffffff;
-    border-radius: 14px;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
-    padding: 16px 18px;
+    background: #fbfaf5;
+    border: 1px solid #ddd8c8;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(50, 45, 30, 0.08);
+    padding: 0;
+    overflow: hidden;
 }
 
 .card-header {
     display: flex;
     flex-direction: column;
     gap: 2px;
-    margin-bottom: 12px;
+    padding: 12px 16px;
+    background: #2f3a32;
+    border-bottom: 2px solid #1e2620;
 }
 
 .card-topic {
     font-size: 13px;
-    font-weight: 600;
-    color: #6b7280;
+    font-weight: 700;
+    color: #e9efe6;
     text-align: left;
     text-transform: uppercase;
-    letter-spacing: 0.3px;
+    letter-spacing: 0.5px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -66,117 +70,96 @@ body {
 
 .card-last-review {
     font-size: 12px;
-    color: #9ca3af;
+    color: #b6c4b4;
     text-align: right;
 }
 
 .card-body {
     font-size: 17px;
-    line-height: 1.5;
-    color: #111827;
-    margin-bottom: 14px;
+    line-height: 1.55;
+    color: #1f241d;
+    padding: 16px;
+    background: #fbfaf5;
     min-height: 24px;
 }
 
-.card-body p {
-    margin: 0 0 8px 0;
-}
-
-.card-body p:last-child {
-    margin-bottom: 0;
-}
-
-.card-body .phrase-en {
-    font-weight: 500;
-}
-
-.card-body .phrase-ru {
-    color: #4b5563;
-}
-
-.card-body ul {
-    margin: 0;
-    padding-left: 20px;
-}
-
-.card-body li {
-    margin-bottom: 6px;
-}
-
-
-/* ============================================================
-   УПРАВЛЕНИЕ КАРТОЧКОЙ
-   ============================================================ */
+.card-body p { margin: 0 0 8px 0; }
+.card-body p:last-child { margin-bottom: 0; }
+.card-body .phrase-en { font-weight: 600; color: #1f241d; }
+.card-body .phrase-ru { color: #5a5f50; }
+.card-body ul { margin: 0; padding-left: 20px; }
+.card-body li { margin-bottom: 6px; }
 
 .card-controls {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-top: 1px solid #f0f0f0;
-    padding-top: 10px;
+    padding: 10px 16px;
+    background: #ece9da;
+    border-top: 2px solid #cdc7b0;
 }
 
 .card-controls-left,
-.card-controls-right {
-    display: flex;
-    gap: 6px;
-}
+.card-controls-right { display: flex; gap: 8px; }
 
 .btn-icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: transparent;
-    border: none;
+    background: #ffffff;
+    border: 1px solid #c4bea4;
     cursor: pointer;
     padding: 8px;
-    border-radius: 50%;
-    color: #4b5563;
-    transition: background 0.15s ease, color 0.15s ease;
+    border-radius: 8px;
+    color: #3b3f30;
+    box-shadow: 0 1px 2px rgba(50, 45, 30, 0.12);
+    transition: background 0.15s ease, border-color 0.15s ease,
+                color 0.15s ease, box-shadow 0.15s ease;
     -webkit-tap-highlight-color: transparent;
 }
-
 .btn-icon:hover {
-    background: #f0f0f5;
-    color: #111827;
+    background: #fdfcf7;
+    border-color: #aea789;
+    color: #1f241d;
+    box-shadow: 0 2px 4px rgba(50, 45, 30, 0.18);
 }
-
 .btn-icon:active {
-    background: #e4e4ec;
+    background: #e2decc;
+    box-shadow: inset 0 1px 2px rgba(50, 45, 30, 0.2);
 }
+.btn-icon .material-icons { font-size: 20px; }
 
-.btn-icon .material-icons {
-    font-size: 22px;
+.btn-learned {
+    background: #e4f0e0;
+    border-color: #a3c79a;
+    color: #2f5a26;
 }
-
-.btn-learned .material-icons {
-    color: #16a34a;
-}
-
 .btn-learned:hover {
-    background: #dcfce7;
+    background: #d4e8ce;
+    border-color: #87b97d;
 }
 
 .btn-icon.active {
-    background: #e4e4ec;
-    color: #111827;
+    background: #f6d9c9;
+    border-color: #c96a44;
+    color: #6b2c14;
 }
 
-/* Недоступная кнопка (нет словаря / комментариев) */
 .btn-icon:disabled {
     opacity: 0.35;
     cursor: default;
     pointer-events: none;
+    box-shadow: none;
 }
 
-/* Подсветка кнопки, у которой есть доп. информация */
 .btn-icon.has-info:not(.active) {
-    background: #eef2ff;
-    color: #4f46e5;
+    background: #f8e2d4;
+    border-color: #d48765;
+    color: #7a3418;
 }
-
 .btn-icon.has-info:not(.active):hover {
-    background: #e0e7ff;
+    background: #f6d9c9;
+    border-color: #c96a44;
 }
 
 

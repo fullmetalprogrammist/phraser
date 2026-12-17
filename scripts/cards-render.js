@@ -216,7 +216,7 @@ function buildCardElement(card) {
   el.querySelector('.card-topic').textContent = card.topicId || '';
   const lastReviewEl = el.querySelector('.card-last-review');
   const ts = getLastReviewed(card);
-  lastReviewEl.textContent = ts ? `пред. повтор: ${formatAgo(ts)}` : 'пред. повтор: —';
+  lastReviewEl.textContent = ts ? `Выучил: ${formatAgo(ts)}` : 'Выучил: —';
 
   // Тело
   renderBody(el, card);
@@ -249,7 +249,7 @@ function buildCardElement(card) {
   el.querySelector('.btn-learned').addEventListener('click', () => {
     setMeta(card.id, { lastReviewed: Date.now() });
     const m = getMeta(card.id);
-    lastReviewEl.textContent = `пред. повтор: ${formatAgo(m.lastReviewed)}`;
+    lastReviewEl.textContent = `Выучил: ${formatAgo(m.lastReviewed)}`;
     // Если активен режим, где важна дата повторения — перерисуем список
     if (state.displayMode !== 'order') {
       render();
