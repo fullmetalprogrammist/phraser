@@ -46,7 +46,8 @@ function formatAgo(ts) {
   return `${days}d ago`;
 }
 
-// Календарные дни между двумя датами (0 = сегодня, 1 = вчера и т.д.)
+// Календарные дни между датой и сегодняшней полуночью
+// 0 = сегодня, 1 = вчера, 2 = позавчера и т.д.
 function calendarDaysAgo(ts) {
   const then = new Date(ts);
   const now = new Date();
@@ -56,14 +57,31 @@ function calendarDaysAgo(ts) {
 }
 
 // ============================================================
+// Преднастроенные интервалы (по календарным дням назад)
+// [from, to) — полуоткрытый интервал по d = calendarDaysAgo(ts)
+// ============================================================
+
+const INTERVALS = {
+  today:                { from: 0,  to: 1  },  // d === 0
+  yesterday:            { from: 1,  to: 2  },  // d === 1
+  day_before_yesterday: { from: 2,  to: 3  },  // d === 2
+  three_days_ago:       { from: 3,  to: 4  },  // d === 3
+  last_week:            { from: 7,  to: 14 },  // 7 <= d < 14
+  two_weeks_ago:        { from: 14, to: 30 },  // 14 <= d < 30
+  month_ago:            { from: 30, to: 60 },  // 30 <= d < 60
+  two_months_ago:       { from: 60, to: 120 }, // 60 <= d < 120
+};
+
+// ============================================================
 // Состояние
 // ============================================================
 
 const state = {
   cards: [],            // исходный массив карточек из json
-  displayMode: 'order', // 'order' | 'review-time' | 'unlearned'
-  filterDays: null,     // null | число (календарных дней)
+  displayMode: 'order', // 'order' | 'review-time' | 'unlearned' | 'days'
   topicFilter: null,    // null | строка (префикс topicId из URL)
+  intervalKey: null,    // null | ключ из INTERVALS
+  filterDays: null,     // null | число (режим d >= N)
   ui: new Map(),        // cardId -> { flipped, view }
 };
 
@@ -86,39 +104,57 @@ function matchesTopicFilter(card, prefix) {
   return t.startsWith(normalized);
 }
 
+function getLastReviewed(card) {
+  const meta = getMeta(card.id);
+  return meta && meta.lastReviewed ? meta.lastReviewed : null;
+}
+
 function getVisibleCards() {
   let list = state.cards.slice();
 
-  // Фильтр по topicId из URL (префикс с учётом границы сегмента)
+  // Базовый контекст: тема из URL
   if (state.topicFilter) {
     list = list.filter(card => matchesTopicFilter(card, state.topicFilter));
   }
 
-  // Фильтр по давности (календарные дни)
-  if (state.filterDays !== null) {
-    list = list.filter(card => {
-      const meta = getMeta(card.id);
-      if (!meta || !meta.lastReviewed) return false;
-      return calendarDaysAgo(meta.lastReviewed) === state.filterDays;
-    });
+  // Режим «По давности»
+  if (state.displayMode === 'days') {
+    // Подрежим 1: преднастроенный интервал
+    if (state.intervalKey && INTERVALS[state.intervalKey]) {
+      const { from, to } = INTERVALS[state.intervalKey];
+      return list.filter(card => {
+        const ts = getLastReviewed(card);
+        if (!ts) return false;
+        const d = calendarDaysAgo(ts);
+        return d >= from && d < to;
+      });
+    }
+    // Подрежим 2: число дней — всё, что старше N дней назад (d >= N)
+    if (state.filterDays !== null) {
+      const n = state.filterDays;
+      return list.filter(card => {
+        const ts = getLastReviewed(card);
+        if (!ts) return false;
+        return calendarDaysAgo(ts) >= n;
+      });
+    }
+    // Ничего не выбрано — показываем все карточки темы
+    return list;
   }
 
-  // Режим отображения
+  // «Не изученные»
   if (state.displayMode === 'unlearned') {
-    list = list.filter(card => {
-      const meta = getMeta(card.id);
-      return !meta || !meta.lastReviewed;
-    });
-  } else if (state.displayMode === 'review-time') {
-    list.sort((a, b) => {
-      const ma = getMeta(a.id);
-      const mb = getMeta(b.id);
-      const ta = ma && ma.lastReviewed ? ma.lastReviewed : 0;
-      const tb = mb && mb.lastReviewed ? mb.lastReviewed : 0;
-      return ta - tb;
-    });
+    return list.filter(card => getLastReviewed(card) === null);
   }
 
+  // «По времени повторения» — только изученные, сортировка по давности
+  if (state.displayMode === 'review-time') {
+    const studied = list.filter(card => getLastReviewed(card) !== null);
+    studied.sort((a, b) => getLastReviewed(a) - getLastReviewed(b));
+    return studied;
+  }
+
+  // «По порядку» — все карточки темы в порядке json
   return list;
 }
 
@@ -159,12 +195,8 @@ function buildCardElement(card) {
   // Заголовок
   el.querySelector('.card-topic').textContent = card.topicId || '';
   const lastReviewEl = el.querySelector('.card-last-review');
-  const meta = getMeta(card.id);
-  if (meta && meta.lastReviewed) {
-    lastReviewEl.textContent = `пред. повтор: ${formatAgo(meta.lastReviewed)}`;
-  } else {
-    lastReviewEl.textContent = 'пред. повтор: —';
-  }
+  const ts = getLastReviewed(card);
+  lastReviewEl.textContent = ts ? `пред. повтор: ${formatAgo(ts)}` : 'пред. повтор: —';
 
   // Тело
   renderBody(el, card);
@@ -196,7 +228,8 @@ function buildCardElement(card) {
     setMeta(card.id, { lastReviewed: Date.now() });
     const m = getMeta(card.id);
     lastReviewEl.textContent = `пред. повтор: ${formatAgo(m.lastReviewed)}`;
-    if (state.displayMode === 'unlearned' || state.filterDays !== null) {
+    // Если активен режим, где важна дата повторения — перерисуем список
+    if (state.displayMode !== 'order') {
       render();
     }
   });
@@ -242,31 +275,30 @@ function renderBody(el, card) {
     return;
   }
 
-    // Фразы
-    const lang = card.lang || {};
-    const source = lang.source;
-    const target = lang.target;
+  // Фразы
+  const lang = card.lang || {};
+  const source = lang.source;
+  const target = lang.target;
 
-    // Какая сторона показывается изначально
-    const initialSide = (lang.default === target) ? target : source;
-    // Противоположная сторона
-    const oppositeSide = (initialSide === source) ? target : source;
+  // Начальная сторона = default (если default === target — показываем перевод,
+  // иначе оригинал). Переворот переключает на противоположную сторону.
+  const initialSide = (lang.default === target) ? target : source;
+  const oppositeSide = (initialSide === source) ? target : source;
+  const shown = ui.flipped ? oppositeSide : initialSide;
 
-    const shown = ui.flipped ? oppositeSide : initialSide;
+  const phrases = card.phrases || [];
+  if (phrases.length === 0) {
+    body.innerHTML = '<p class="phrase-ru">Нет фраз</p>';
+    return;
+  }
 
-    const phrases = card.phrases || [];
-    if (phrases.length === 0) {
-        body.innerHTML = '<p class="phrase-ru">Нет фраз</p>';
-        return;
-    }
-
-    for (const phrase of phrases) {
-        const p = document.createElement('p');
-        const text = phrase[shown] || phrase[source] || phrase[target] || '';
-        p.textContent = text;
-        p.className = shown === source ? 'phrase-en' : 'phrase-ru';
-        body.appendChild(p);
-    }
+  for (const phrase of phrases) {
+    const p = document.createElement('p');
+    const text = phrase[shown] || phrase[source] || phrase[target] || '';
+    p.textContent = text;
+    p.className = shown === source ? 'phrase-en' : 'phrase-ru';
+    body.appendChild(p);
+  }
 }
 
 function updateViewButtons(el, cardId) {
@@ -280,10 +312,7 @@ function updateViewButtons(el, cardId) {
 // Счётчик "сейчас / всего"
 // ============================================================
 
-let currentCounter = { current: 0, total: 0 };
-
 function updateCounter(current, total) {
-  currentCounter = { current, total };
   counterEl.textContent = `${current} / ${total}`;
 }
 
@@ -322,25 +351,62 @@ window.addEventListener('scroll', () => {
 // Нижнее меню
 // ============================================================
 
-document.getElementById('btn-home').addEventListener('click', () => {
-  window.location.href = '/phraser/';
+const displayModeEl = document.getElementById('display-mode');
+const filterSectionEl = document.getElementById('filter-section');
+const intervalSelectEl = document.getElementById('interval-select');
+const filterDaysInput = document.getElementById('filter-days');
+
+function resetDaysSubmode() {
+  state.intervalKey = null;
+  state.filterDays = null;
+  intervalSelectEl.value = '';
+  filterDaysInput.value = '';
+}
+
+displayModeEl.addEventListener('change', (e) => {
+  const mode = e.target.value;
+  state.displayMode = mode;
+
+  if (mode === 'days') {
+    filterSectionEl.hidden = false;
+    // При входе в режим — сброс подрежимов, показываем все карточки темы
+    resetDaysSubmode();
+  } else {
+    filterSectionEl.hidden = true;
+    resetDaysSubmode();
+  }
+  render();
 });
 
-document.getElementById('display-mode').addEventListener('change', (e) => {
-  state.displayMode = e.target.value;
+intervalSelectEl.addEventListener('change', (e) => {
+  const key = e.target.value;
+  if (!key) {
+    state.intervalKey = null;
+  } else {
+    state.intervalKey = key;
+    // Взаимоисключение: число сбрасывается
+    state.filterDays = null;
+    filterDaysInput.value = '';
+  }
   render();
 });
 
 document.getElementById('btn-apply-filter').addEventListener('click', () => {
-  const input = document.getElementById('filter-days');
-  const val = input.value.trim();
-  if (val === '') {
+  const n = parseInt(filterDaysInput.value, 10);
+  if (!Number.isFinite(n) || n < 1) {
+    // Некорректное число — сбрасываем числовой подрежим
     state.filterDays = null;
   } else {
-    const n = parseInt(val, 10);
-    state.filterDays = Number.isFinite(n) && n >= 0 ? n : null;
+    state.filterDays = n;
+    // Взаимоисключение: интервал сбрасывается
+    state.intervalKey = null;
+    intervalSelectEl.value = '';
   }
   render();
+});
+
+document.getElementById('btn-home').addEventListener('click', () => {
+  window.location.href = '/phraser/';
 });
 
 document.getElementById('btn-clear-meta').addEventListener('click', () => {
@@ -355,12 +421,15 @@ document.getElementById('btn-clear-meta').addEventListener('click', () => {
 // ============================================================
 
 async function loadCards() {
-  // читаем ?topicId=... из URL
   const params = new URLSearchParams(window.location.search);
   const topicId = params.get('topicId');
   if (topicId) {
     state.topicFilter = topicId;
   }
+
+  // Синхронизируем UI с дефолтным состоянием
+  displayModeEl.value = state.displayMode;
+  filterSectionEl.hidden = true;
 
   try {
     const res = await fetch(CARDS_URL);

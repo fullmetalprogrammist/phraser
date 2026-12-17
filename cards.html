@@ -53,11 +53,29 @@
                 <option value="order">По порядку</option>
                 <option value="review-time">По времени повторения</option>
                 <option value="unlearned">Не изученные</option>
+                <option value="days">По давности</option>
             </select>
         </div>
 
-        <div class="bottom-menu-section filter-section">
-            <input id="filter-days" type="number" min="0" step="1" placeholder="Дней">
+        <div class="bottom-menu-section filter-section" id="filter-section" hidden>
+            <select id="interval-select">
+                <option value="">— интервал —</option>
+                <optgroup label="">
+                    <option value="today">Сегодня</option>
+                    <option value="yesterday">Вчера</option>
+                    <option value="day_before_yesterday">Позавчера</option>
+                    <option value="three_days_ago">Три дня назад</option>
+                </optgroup>
+                <optgroup label="">
+                    <option value="last_week">На прошлой неделе</option>
+                    <option value="two_weeks_ago">Две недели назад</option>
+                </optgroup>
+                <optgroup label="">
+                    <option value="month_ago">Месяц назад</option>
+                    <option value="two_months_ago">Два месяца назад</option>
+                </optgroup>
+            </select>
+            <input id="filter-days" type="number" min="1" step="1" placeholder="Дней">
             <button id="btn-apply-filter" class="btn-icon" title="Применить фильтр">
                 <span class="material-icons">filter_alt</span>
             </button>
