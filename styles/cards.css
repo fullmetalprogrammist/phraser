@@ -1,0 +1,211 @@
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #f4f4f7;
+    color: #1c1c1e;
+}
+
+body {
+    /* оставляем место под фиксированное нижнее меню */
+    padding-bottom: 80px;
+}
+
+/* ---------- Контейнер карточек ---------- */
+
+.cards-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 720px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+
+/* ---------- Карточка ---------- */
+
+.card {
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    padding: 16px 18px;
+}
+
+.card-header {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: 12px;
+}
+
+.card-topic {
+    font-size: 13px;
+    font-weight: 600;
+    color: #6b7280;
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.card-last-review {
+    font-size: 12px;
+    color: #9ca3af;
+    text-align: right;
+}
+
+.card-body {
+    font-size: 17px;
+    line-height: 1.5;
+    color: #111827;
+    margin-bottom: 14px;
+    min-height: 24px;
+}
+
+.card-body p {
+    margin: 0 0 8px 0;
+}
+
+.card-body p:last-child {
+    margin-bottom: 0;
+}
+
+.card-body .phrase-en {
+    font-weight: 500;
+}
+
+.card-body .phrase-ru {
+    color: #4b5563;
+}
+
+.card-body ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.card-body li {
+    margin-bottom: 6px;
+}
+
+/* ---------- Управление ---------- */
+
+.card-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #f0f0f0;
+    padding-top: 10px;
+}
+
+.card-controls-left,
+.card-controls-right {
+    display: flex;
+    gap: 6px;
+}
+
+.btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    color: #4b5563;
+    transition: background 0.15s ease, color 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn-icon:hover {
+    background: #f0f0f5;
+    color: #111827;
+}
+
+.btn-icon:active {
+    background: #e4e4ec;
+}
+
+.btn-icon .material-icons {
+    font-size: 22px;
+}
+
+.btn-learned .material-icons {
+    color: #16a34a;
+}
+
+.btn-learned:hover {
+    background: #dcfce7;
+}
+
+.btn-icon.active {
+    background: #e4e4ec;
+    color: #111827;
+}
+
+/* ---------- Нижнее меню ---------- */
+
+.bottom-menu {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
+    background: #ffffff;
+    border-top: 1px solid #e5e7eb;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.04);
+    flex-wrap: wrap;
+    z-index: 100;
+}
+
+.bottom-menu-section {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.bottom-menu select,
+.bottom-menu input[type="number"] {
+    font-size: 14px;
+    padding: 6px 8px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #fff;
+    color: #111827;
+    outline: none;
+}
+
+.bottom-menu select:focus,
+.bottom-menu input[type="number"]:focus {
+    border-color: #6366f1;
+}
+
+.filter-section input[type="number"] {
+    width: 80px;
+}
+
+.card-counter {
+    font-size: 14px;
+    color: #4b5563;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* ---------- Пустое состояние ---------- */
+
+.empty-state {
+    text-align: center;
+    color: #9ca3af;
+    font-size: 15px;
+    padding: 40px 16px;
+}

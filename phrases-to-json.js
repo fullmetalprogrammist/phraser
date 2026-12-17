@@ -5,7 +5,7 @@ const fs = require('fs');
 const path = require('path');
 
 const CONTENT_DIR = path.resolve(process.cwd(), 'content');
-const OUTPUT_FILE = path.resolve(process.cwd(), 'output.json');
+const OUTPUT_FILE = path.resolve(process.cwd(), 'cards.json');
 
 // ---------- Утилиты ----------
 
@@ -69,10 +69,7 @@ function buildTopicTree(dir, rootId) {
 
 function parseBlocks(markdown) {
   const cards = [];
-  // Разделяем по горизонтальной черте (строка только из ---, возможно с пробелами)
-  // ВАЖНО: не путать с front matter (он уже вырезан из body)
   const blocks = markdown.split(/^\s*---\s*$/m);
-
   for (const block of blocks) {
     const card = parseBlock(block);
     if (card) cards.push(card);
@@ -84,17 +81,16 @@ function parseBlock(block) {
   const lines = block.split(/\r?\n/);
 
   let idLine = null;
-  const globeLines = [];   // :globe_with_meridians:
-  const ruLines = [];      // :ru:
-  const abLines = [];      // :ab:
-  const quoteLines = [];   // > ...
+  const globeLines = [];
+  const ruLines = [];
+  const abLines = [];
+  const quoteLines = [];
   let inQuote = false;
 
   for (const rawLine of lines) {
     const line = rawLine.trim();
     if (!line) continue;
 
-    // :id: должен идти первым в блоке
     const idMatch = line.match(/^[-*]\s*:id:\s*(.+)$/);
     if (idMatch && !idLine) {
       idLine = idMatch[1].trim();
@@ -122,7 +118,6 @@ function parseBlock(block) {
       continue;
     }
 
-    // Цитата: строки, начинающиеся с > (возможно с отступом)
     const quoteMatch = rawLine.match(/^\s*>\s?(.*)$/);
     if (quoteMatch) {
       inQuote = true;
@@ -130,7 +125,6 @@ function parseBlock(block) {
       continue;
     }
 
-    // Если после цитаты идёт продолжение — тоже считаем частью пояснений
     if (inQuote && /^\s*[-*]\s+/.test(rawLine)) {
       quoteLines.push(rawLine.trim());
       continue;
@@ -139,7 +133,6 @@ function parseBlock(block) {
 
   if (!idLine) return null;
 
-  // ---- Разбор строки id ----
   const idParts = idLine.split(',').map(s => s.trim());
   const cardId = idParts[0];
   const langPair = idParts[1] || '';
@@ -148,8 +141,6 @@ function parseBlock(block) {
   const [sourceLang, targetLang] = langPair.split('-').map(s => s.trim());
   if (!cardId || !sourceLang || !targetLang) return null;
 
-  // ---- Фразы ----
-  // Количество фраз = максимум из количества строк :globe_with_meridians: и :ru:
   const phraseCount = Math.max(globeLines.length, ruLines.length);
   const phrases = [];
   for (let i = 0; i < phraseCount; i++) {
@@ -159,15 +150,12 @@ function parseBlock(block) {
     phrases.push(phrase);
   }
 
-  // ---- Пояснения ----
   const commentary = [];
   for (const ql of quoteLines) {
-    // Элемент списка внутри цитаты: "- текст" или "* текст"
     const liMatch = ql.match(/^[-*]\s+(.*)$/);
     if (liMatch) {
       commentary.push(liMatch[1].trim());
     } else if (ql) {
-      // просто текст без маркера — добавляем как есть
       commentary.push(ql);
     }
   }
@@ -195,7 +183,6 @@ function main() {
 
   const topicsRoot = buildTopicTree(CONTENT_DIR, 'content');
 
-  // Собираем все md-файлы и парсим
   const allCards = [];
   const walk = (node) => {
     if (node.type === 'file') {
@@ -204,7 +191,11 @@ function main() {
         const raw = fs.readFileSync(full, 'utf8');
         const { body } = readFrontMatter(raw);
         const cards = parseBlocks(body);
-        allCards.push(...cards);
+        for (const card of cards) {
+          // topicId сразу после id
+          const { id, ...rest } = card;
+          allCards.push({ id, topicId: node.id, ...rest });
+        }
       } catch (e) {
         console.error(`Ошибка чтения ${full}:`, e.message);
       }

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Phraser</title>
+    <link rel="stylesheet" href="/phraser/styles/cards.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <script src="/phraser/scripts/cards-render.js" defer></script>
+</head>
+<body>
+
+    <!-- Шаблон карточки (невидимый) -->
+    <template id="card-template">
+        <div class="card">
+            <div class="card-header">
+                <div class="card-topic"></div>
+                <div class="card-last-review"></div>
+            </div>
+            <div class="card-body"></div>
+            <div class="card-controls">
+                <div class="card-controls-left">
+                    <button class="btn-icon btn-flip" title="Перевернуть">
+                        <span class="material-icons">swap_horiz</span>
+                    </button>
+                    <button class="btn-icon btn-dictionary" title="Словарь">
+                        <span class="material-icons">menu_book</span>
+                    </button>
+                    <button class="btn-icon btn-commentary" title="Комментарии">
+                        <span class="material-icons">chat_bubble_outline</span>
+                    </button>
+                </div>
+                <div class="card-controls-right">
+                    <button class="btn-icon btn-learned" title="Изучил">
+                        <span class="material-icons">check</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Контейнер карточек -->
+    <div id="cards-container" class="cards-container"></div>
+
+    <!-- Нижнее меню -->
+    <div class="bottom-menu">
+        <div class="bottom-menu-section">
+            <button id="btn-home" class="btn-icon" title="Домой">
+                <span class="material-icons">home</span>
+            </button>
+        </div>
+
+        <div class="bottom-menu-section">
+            <select id="display-mode">
+                <option value="order">По порядку</option>
+                <option value="review-time">По времени повторения</option>
+                <option value="unlearned">Не изученные</option>
+            </select>
+        </div>
+
+        <div class="bottom-menu-section filter-section">
+            <input id="filter-days" type="number" min="0" step="1" placeholder="Дней">
+            <button id="btn-apply-filter" class="btn-icon" title="Применить фильтр">
+                <span class="material-icons">filter_alt</span>
+            </button>
+        </div>
+
+        <div class="bottom-menu-section">
+            <span id="card-counter" class="card-counter">0 / 0</span>
+        </div>
+
+        <div class="bottom-menu-section">
+            <button id="btn-clear-meta" class="btn-icon" title="Удалить метаинформацию">
+                <span class="material-icons">delete</span>
+            </button>
+        </div>
+    </div>
+
+</body>
+</html>

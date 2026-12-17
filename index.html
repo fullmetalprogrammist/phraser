@@ -1,14 +1,77 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Phraser</title>
+    <link rel="stylesheet" href="/phraser/styles/main-page.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 </head>
 <body>
-    <section class="cards">
-        
-    </section>
+    <div class="container">
+        <h1 id="topics-title">Список тем, по которым есть карточки</h1>
+        <div id="topics"></div>
+    </div>
+
+    <script>
+        const TOPICS_URL = '/phraser/cards.json';
+
+        function renderTopics(nodes, container, depth = 0) {
+            const ul = document.createElement('ul');
+            ul.className = 'topics-list';
+
+            for (const node of nodes) {
+                const li = document.createElement('li');
+
+                const hasChildren = node.children && node.children.length;
+                let toggle = null;
+
+                // Кнопка-иконка слева от сущности (только у папок)
+                if (hasChildren) {
+                    toggle = document.createElement('button');
+                    toggle.type = 'button';
+                    toggle.className = 'toggle-btn';
+                    toggle.innerHTML = '<span class="material-icons">expand_more</span>';
+                    li.appendChild(toggle);
+                }
+
+                const a = document.createElement('a');
+                a.href = '/phraser/cards.html?topicId=' + encodeURIComponent(node.id);
+                a.textContent = node.title;
+                li.appendChild(a);
+
+                if (hasChildren) {
+                    const childrenUl = renderTopics(node.children, container, depth + 1);
+                    li.appendChild(childrenUl);
+
+                    toggle.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        const collapsed = li.classList.toggle('collapsed');
+                        childrenUl.style.display = collapsed ? 'none' : '';
+                        toggle.querySelector('.material-icons').textContent =
+                            collapsed ? 'chevron_right' : 'expand_more';
+                    });
+                }
+
+                ul.appendChild(li);
+            }
+
+            return ul;
+        }
+
+        fetch(TOPICS_URL)
+            .then(r => {
+                if (!r.ok) throw new Error('HTTP ' + r.status);
+                return r.json();
+            })
+            .then(data => {
+                const root = document.getElementById('topics');
+                const topics = data.topics ? [data.topics] : [];
+                root.appendChild(renderTopics(topics, root));
+            })
+            .catch(err => {
+                const root = document.getElementById('topics');
+                root.textContent = 'Не удалось загрузить темы: ' + err.message;
+            });
+    </script>
 </body>
-<script src="script.js"></script>
 </html>
