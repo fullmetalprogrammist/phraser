@@ -1,39 +1,55 @@
 'use strict';
 
 // ============================================================
-// Константы и утилиты
+// КОНСТАНТЫ
 // ============================================================
 
-const META_PREFIX = 'phraser:meta:';
 const CARDS_URL = '/phraser/cards.json';
+const META_KEY = 'phraser:meta';
 
-// ---------- localStorage ----------
 
-function getMeta(cardId) {
+// ============================================================
+// LOCALSTORAGE — ОДИН ОБЪЕКТ НА ВСЁ ПРИЛОЖЕНИЕ
+// ============================================================
+
+function readAllMeta() {
   try {
-    const raw = localStorage.getItem(META_PREFIX + cardId);
-    return raw ? JSON.parse(raw) : null;
+    const raw = localStorage.getItem(META_KEY);
+    if (!raw) return {};
+    const obj = JSON.parse(raw);
+    return (obj && typeof obj === 'object' && !Array.isArray(obj)) ? obj : {};
   } catch (_) {
-    return null;
+    return {};
   }
 }
 
-function setMeta(cardId, meta) {
+function writeAllMeta(all) {
   try {
-    localStorage.setItem(META_PREFIX + cardId, JSON.stringify(meta));
+    localStorage.setItem(META_KEY, JSON.stringify(all));
   } catch (_) { /* ignore */ }
 }
 
-function clearAllMeta() {
-  const keys = [];
-  for (let i = 0; i < localStorage.length; i++) {
-    const k = localStorage.key(i);
-    if (k && k.startsWith(META_PREFIX)) keys.push(k);
-  }
-  keys.forEach(k => localStorage.removeItem(k));
+function getMeta(cardId) {
+  const all = readAllMeta();
+  return all[cardId] || null;
 }
 
-// ---------- Время ----------
+function setMeta(cardId, meta) {
+  const all = readAllMeta();
+  all[cardId] = meta;
+  writeAllMeta(all);
+}
+
+function clearAllMeta() {
+  try {
+    localStorage.removeItem(META_KEY);
+  } catch (_) { /* ignore */ }
+}
+
+
+// ============================================================
+// ВРЕМЯ
+// ============================================================
 
 function formatAgo(ts) {
   const diffMs = Date.now() - ts;
@@ -56,8 +72,9 @@ function calendarDaysAgo(ts) {
   return Math.round((nowMidnight - thenMidnight) / (24 * 60 * 60 * 1000));
 }
 
+
 // ============================================================
-// Преднастроенные интервалы (по календарным дням назад)
+// ПРЕДНАСТРОЕННЫЕ ИНТЕРВАЛЫ
 // [from, to) — полуоткрытый интервал по d = calendarDaysAgo(ts)
 // ============================================================
 
@@ -72,8 +89,9 @@ const INTERVALS = {
   two_months_ago:       { from: 60, to: 120 }, // 60 <= d < 120
 };
 
+
 // ============================================================
-// Состояние
+// СОСТОЯНИЕ
 // ============================================================
 
 const state = {
@@ -92,8 +110,9 @@ function getUi(cardId) {
   return state.ui.get(cardId);
 }
 
+
 // ============================================================
-// Фильтрация и сортировка
+// ФИЛЬТРАЦИЯ И СОРТИРОВКА
 // ============================================================
 
 function matchesTopicFilter(card, prefix) {
@@ -158,8 +177,9 @@ function getVisibleCards() {
   return list;
 }
 
+
 // ============================================================
-// Рендер
+// РЕНДЕР
 // ============================================================
 
 const template = document.getElementById('card-template');
@@ -211,6 +231,7 @@ function buildCardElement(card) {
   });
 
   el.querySelector('.btn-dictionary').addEventListener('click', () => {
+    if (!Array.isArray(card.dictionary) || card.dictionary.length === 0) return;
     const ui = getUi(card.id);
     ui.view = ui.view === 'dictionary' ? 'phrases' : 'dictionary';
     renderBody(el, card);
@@ -218,6 +239,7 @@ function buildCardElement(card) {
   });
 
   el.querySelector('.btn-commentary').addEventListener('click', () => {
+    if (!Array.isArray(card.commentary) || card.commentary.length === 0) return;
     const ui = getUi(card.id);
     ui.view = ui.view === 'commentary' ? 'phrases' : 'commentary';
     renderBody(el, card);
@@ -235,6 +257,7 @@ function buildCardElement(card) {
   });
 
   updateViewButtons(el, card.id);
+  updateInfoButtons(el, card);
   return fragment;
 }
 
@@ -308,8 +331,23 @@ function updateViewButtons(el, cardId) {
   el.querySelector('.btn-flip').classList.toggle('active', ui.flipped && ui.view === 'phrases');
 }
 
+function updateInfoButtons(el, card) {
+  const dictBtn = el.querySelector('.btn-dictionary');
+  const commBtn = el.querySelector('.btn-commentary');
+
+  const hasDict = Array.isArray(card.dictionary) && card.dictionary.length > 0;
+  const hasComm = Array.isArray(card.commentary) && card.commentary.length > 0;
+
+  dictBtn.disabled = !hasDict;
+  commBtn.disabled = !hasComm;
+
+  dictBtn.classList.toggle('has-info', hasDict);
+  commBtn.classList.toggle('has-info', hasComm);
+}
+
+
 // ============================================================
-// Счётчик "сейчас / всего"
+// СЧЁТЧИК "СЕЙЧАС / ВСЕГО"
 // ============================================================
 
 function updateCounter(current, total) {
@@ -347,8 +385,9 @@ window.addEventListener('scroll', () => {
   }
 }, { passive: true });
 
+
 // ============================================================
-// Нижнее меню
+// НИЖНЕЕ МЕНЮ
 // ============================================================
 
 const displayModeEl = document.getElementById('display-mode');
@@ -416,8 +455,9 @@ document.getElementById('btn-clear-meta').addEventListener('click', () => {
   }
 });
 
+
 // ============================================================
-// Загрузка данных
+// ЗАГРУЗКА ДАННЫХ
 // ============================================================
 
 async function loadCards() {
