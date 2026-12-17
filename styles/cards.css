@@ -162,6 +162,50 @@ body {
     border-color: #c96a44;
 }
 
+/* Кнопка озвучки фразы */
+.phrase-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0 0 8px 0;
+}
+
+.phrase-row:last-child {
+    margin-bottom: 0;
+}
+
+.phrase-row .phrase-text {
+    flex: 1 1 auto;
+    margin: 0;
+}
+
+.btn-speak {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 2px;
+    border-radius: 6px;
+    color: #7a6f58;
+    transition: background 0.15s ease, color 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn-speak:hover {
+    background: rgba(0, 0, 0, 0.06);
+    color: #1f241d;
+}
+
+.btn-speak .material-icons {
+    font-size: 18px;
+}
+
+.btn-speak.speaking {
+    color: #c96a44;
+}
 
 /* ============================================================
    НИЖНЕЕ МЕНЮ

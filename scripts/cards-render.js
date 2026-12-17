@@ -53,13 +53,20 @@ function clearAllMeta() {
 
 function formatAgo(ts) {
   const diffMs = Date.now() - ts;
-  if (diffMs < 60 * 1000) return '1m ago';
-  const minutes = Math.floor(diffMs / (60 * 1000));
-  if (minutes < 60) return `${minutes}m ago`;
-  const hours = Math.floor(minutes / 60);
-  if (hours < 24) return `${hours}h ago`;
-  const days = Math.floor(hours / 24);
-  return `${days}d ago`;
+
+  // Дата в будущем (часы разошлись, тестовые данные и т.п.)
+  if (diffMs < 0) return 'только что';
+
+  const totalMinutes = Math.round(diffMs / (60 * 1000));
+
+  if (totalMinutes < 1) return '1m ago';
+  if (totalMinutes < 60) return `${totalMinutes}m ago`;
+
+  const totalHours = Math.round(totalMinutes / 60);
+  if (totalHours < 24) return `${totalHours}h ago`;
+
+  const totalDays = Math.round(totalHours / 24);
+  return `${totalDays}d ago`;
 }
 
 // Календарные дни между датой и сегодняшней полуночью
@@ -70,6 +77,88 @@ function calendarDaysAgo(ts) {
   const thenMidnight = new Date(then.getFullYear(), then.getMonth(), then.getDate());
   const nowMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   return Math.round((nowMidnight - thenMidnight) / (24 * 60 * 60 * 1000));
+}
+
+
+// ============================================================
+// ОЗВУЧКА (Web Speech API)
+// ============================================================
+
+// Маппинг кодов языков из карточек (en, ru) в BCP 47 для speechSynthesis
+const SPEECH_LANG_MAP = {
+  en: 'en-US',
+  ru: 'ru-RU',
+  de: 'de-DE',
+  fr: 'fr-FR',
+  es: 'es-ES',
+  it: 'it-IT',
+  pt: 'pt-PT',
+  ja: 'ja-JP',
+  ko: 'ko-KR',
+  zh: 'zh-CN',
+  // при необходимости добавьте остальные
+};
+
+function toSpeechLang(code) {
+  if (!code) return 'en-US';
+  if (SPEECH_LANG_MAP[code]) return SPEECH_LANG_MAP[code];
+  // если код уже в формате xx-YY — оставляем как есть
+  if (/^[a-z]{2}-[A-Z]{2}$/.test(code)) return code;
+  return code;
+}
+
+// Подобрать голос под язык (если доступен)
+function pickVoice(langTag) {
+  const voices = window.speechSynthesis.getVoices();
+  if (!voices || voices.length === 0) return null;
+  // 1) точное совпадение
+  let v = voices.find(v => v.lang === langTag);
+  if (v) return v;
+  // 2) совпадение по базовому коду (en-US → en-*)
+  const base = langTag.split('-')[0].toLowerCase();
+  v = voices.find(v => v.lang.toLowerCase().startsWith(base));
+  return v || null;
+}
+
+let currentSpeakBtn = null;
+
+function speak(text, langCode, btn) {
+  if (!window.speechSynthesis) {
+    console.warn('speechSynthesis не поддерживается браузером');
+    return;
+  }
+
+  // Останавливаем предыдущее произношение
+  window.speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = toSpeechLang(langCode);
+  const voice = pickVoice(utterance.lang);
+  if (voice) utterance.voice = voice;
+
+  // Подсветка кнопки на время произношения
+  if (currentSpeakBtn) currentSpeakBtn.classList.remove('speaking');
+  currentSpeakBtn = btn;
+  if (btn) btn.classList.add('speaking');
+
+  utterance.onend = () => {
+    if (btn) btn.classList.remove('speaking');
+    if (currentSpeakBtn === btn) currentSpeakBtn = null;
+  };
+  utterance.onerror = () => {
+    if (btn) btn.classList.remove('speaking');
+    if (currentSpeakBtn === btn) currentSpeakBtn = null;
+  };
+
+  window.speechSynthesis.speak(utterance);
+}
+
+// Голоса могут загружаться асинхронно — прогреем список заранее
+if (window.speechSynthesis) {
+  window.speechSynthesis.getVoices();
+  window.speechSynthesis.addEventListener('voiceschanged', () => {
+    window.speechSynthesis.getVoices();
+  });
 }
 
 
@@ -309,6 +398,9 @@ function renderBody(el, card) {
   const oppositeSide = (initialSide === source) ? target : source;
   const shown = ui.flipped ? oppositeSide : initialSide;
 
+  // Язык для озвучки: по коду языка из lang (source/target)
+  const speechLang = shown === source ? source : target;
+
   const phrases = card.phrases || [];
   if (phrases.length === 0) {
     body.innerHTML = '<p class="phrase-ru">Нет фраз</p>';
@@ -316,11 +408,26 @@ function renderBody(el, card) {
   }
 
   for (const phrase of phrases) {
+    const row = document.createElement('div');
+    row.className = 'phrase-row';
+
     const p = document.createElement('p');
+    p.className = 'phrase-text ' + (shown === source ? 'phrase-en' : 'phrase-ru');
+    p.textContent = phrase[shown] || phrase[source] || phrase[target] || '';
+    row.appendChild(p);
+
     const text = phrase[shown] || phrase[source] || phrase[target] || '';
-    p.textContent = text;
-    p.className = shown === source ? 'phrase-en' : 'phrase-ru';
-    body.appendChild(p);
+    if (text) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn-speak';
+      btn.title = 'Озвучить';
+      btn.innerHTML = '<span class="material-icons">volume_up</span>';
+      btn.addEventListener('click', () => speak(text, speechLang, btn));
+      row.appendChild(btn);
+    }
+
+    body.appendChild(row);
   }
 }
 
