@@ -4,7 +4,7 @@ title: "Программирование"
 
 
 
-- :id: 01a27fa92309, en-ru, en
+- :id: 01a27fa9-2309-7c3e-8a1b-2f6d4e8c9a01, en-ru, en
 - :globe_with_meridians: When an anomaly occurs, the outcome of executing sagas concurrently is different if they were executed serially.
 - :ru: Когда возникает аномалия, результат конкурентного выполнения саг не такой, как если бы они выполнялись последовательно.
 - :ab: outcome - результат, исход
@@ -16,3 +16,311 @@ title: "Программирование"
 
 ---
 
+
+
+- :id: 01a28826-a72d-7b4f-9c2e-3a7d5f9b0c12, en-ru, en
+- :globe_with_meridians: All three anomalies can occur, but the first two are the most common and the most challenging.
+- :ab: the most challenging - самые сложные
+
+
+
+---
+
+- :id: 01a28826-e95f-7d61-8e3f-4b8e6a0c1d23, en-ru, en
+- :globe_with_meridians: Tasks or threads can be executed in an arbitrary order in unstructured concurrency.
+- :ab: arbitrary - произвольный
+
+
+
+---
+
+- :id: 01a28827-04fb-7f72-9a4b-5c9f7b1d2e34, en-ru, en
+- :globe_with_meridians: These classes provide a means of executing tasks concurrently.
+- :ab: a means - средство
+> -  a means означает и "средство", и "средства", универсальное слово и для единственного, и для множественного числа. "a mean" - не говорят, всегда только с "s".
+
+
+
+---
+
+- :id: 01a28827-1b07-7a83-8b5c-6d0a8c2e3f45, en-ru, en
+- :globe_with_meridians: The forkjoinpool also comprises a predefined number of working threads.
+- :ab: comprises - включает в себя / содержит
+
+
+
+---
+
+- :id: 01a28827-3971-7b94-9c6d-7e1b9d3f4056, en-ru, en
+- :globe_with_meridians: This Future represents the eventual result of the asyncronous computation.
+- :ab: eventual result - конечный результат.
+
+
+
+---
+
+- :id: 01a28827-4a82-7ca5-8d7e-8f2c0e4a5167, en-ru, en
+- :globe_with_meridians: That's why it's paramount to inderstand how to configure and utilize existing thread pods effectively.
+- :ab: it's paramount to understand - крайне важно понимать
+- :ab: paramount - первостепенный
+
+
+
+---
+
+- :id: 01a28827-5b93-7db6-9e8f-9a3d1f5b6278, en-ru, en
+- :globe_with_meridians: This is the maximum time that excess idle threads will wait for new tasks before terminating.
+- :ab: excess - избыточный / лишний
+- :ab: excess idle threads - избыточные простаивающие потоки
+
+
+
+---
+
+- :id: 01a28827-6ca4-7ec7-8f90-0b4e2a6c7389, en-ru, en
+- :globe_with_meridians: Threadlocal variables in java offer a way to confine data to a specific thread.
+- :ab: to confine - ограничивать
+
+
+
+---
+
+- :id: 01a28827-7db5-7fd8-9a01-1c5f3b7d849a, en-ru, en
+- :globe_with_meridians: So far, we have learned the benefits of virtual threads.
+- :ab: so far - на данный момент
+
+
+
+---
+
+- :id: 01a28827-8ec6-70e9-8b12-2d6a4c8e95ab, en-ru, en
+- :globe_with_meridians: Meticulously release premits within a finally block.
+- :ab: meticulously - тщательно
+
+
+
+---
+
+- :id: 01a28827-9fd7-71fa-9c23-3e7b5d9f06bc, en-ru, en
+- :globe_with_meridians: Let's explore some common scenarios where this syncronization mechanism proves invaluable.
+- :ab: invaluable - бесценный / неоценимый
+
+
+
+---
+
+- :id: 01a28827-a0e8-72ab-8d34-4f8c6e0a17cd, en-ru, en
+- :globe_with_meridians: Graceful degradation is better than hanging indefinitely.
+- :ab: graceful degradation - плавная деградация
+- :ab: indefinitely - бессрочно / на неопределенный срок
+> - graceful - базовое значение "изящный / грациозный", но в технической среде имеет устоявшееся значение "плавный", "постепенный", "без резкого скачка".
+
+
+
+---
+
+- :id: 01a28827-b1f9-73bc-9e45-5a9d7f1b28de, en-ru, en
+- :globe_with_meridians: asdf
+- :ru: asdf
+- :ab:
+- :ab:
+
+
+
+---
+
+- :id: 01a28827-c20a-74cd-8f56-6b0e8a2c39ef, en-ru, en
+- :globe_with_meridians: asdf
+- :ru: asdf
+- :ab:
+- :ab:
+
+
+
+---
+
+- :id: 01a28827-d31b-75de-9a67-7c1f9b3d4a01, en-ru, en
+- :globe_with_meridians: asdf
+- :ru: asdf
+- :ab:
+- :ab:
+
+
+
+---
+
+- :id: 01a28827-e42c-76ef-8b78-8d2a0c4e5b12, en-ru, en
+- :globe_with_meridians: asdf
+- :ru: asdf
+- :ab:
+- :ab:
+
+
+
+---
+
+- :id: 01a28827-f53d-77f0-9c89-9e3b1d5f6c23, en-ru, en
+- :globe_with_meridians: asdf
+- :ru: asdf
+- :ab:
+- :ab:
+
+
+
+---
+
+- :id: 01a28828-064e-7801-8d9a-0f4c2e6a7d34, en-ru, en
+- :globe_with_meridians: asdf
+- :ru: asdf
+- :ab:
+- :ab:
+
+
+
+---
+
+- :id: 01a28828-175f-7912-9eab-1a5d3f7b8e45, en-ru, en
+- :globe_with_meridians: asdf
+- :ru: asdf
+- :ab:
+- :ab:
+
+
+
+---
+
+- :id: 01a28828-2860-7a23-8fbc-2b6e4a8c9f56, en-ru, en
+- :globe_with_meridians: asdf
+- :ru: asdf
+- :ab:
+- :ab:
+
+
+
+---
+
+- :id: 01a28828-3971-7b34-9acd-3c7f5b9d0a67, en-ru, en
+- :globe_with_meridians: asdf
+- :ru: asdf
+- :ab:
+- :ab:
+
+
+
+---
+
+- :id: 01a28828-4a82-7c45-8bde-4d8a6c0e1b78, en-ru, en
+- :globe_with_meridians: asdf
+- :ru: asdf
+- :ab:
+- :ab:
+
+
+
+---
+
+- :id: 01a28828-5b93-7d56-9cef-5e9b7d1f2c89, en-ru, en
+- :globe_with_meridians: asdf
+- :ru: asdf
+- :ab:
+- :ab:
+
+
+
+---
+
+- :id: 01a28828-6ca4-7e67-8df0-6f0c8e2a3d9a, en-ru, en
+- :globe_with_meridians: asdf
+- :ru: asdf
+- :ab:
+- :ab:
+
+
+
+---
+
+- :id: 01a28828-7db5-7f78-9e01-7a1d9f3b4eab, en-ru, en
+- :globe_with_meridians: asdf
+- :ru: asdf
+- :ab:
+- :ab:
+
+
+
+---
+
+- :id: 01a28828-8ec6-7089-8f12-8b2e0a4c5fbc, en-ru, en
+- :globe_with_meridians: asdf
+- :ru: asdf
+- :ab:
+- :ab:
+
+
+
+---
+
+- :id: 01a28828-9fd7-719a-9a23-9c3f1b5d6a0c, en-ru, en
+- :globe_with_meridians: asdf
+- :ru: asdf
+- :ab:
+- :ab:
+
+
+
+---
+
+- :id: 01a28828-a0e8-72ab-8b34-0d4a2c6e7b1d, en-ru, en
+- :globe_with_meridians: asdf
+- :ru: asdf
+- :ab:
+- :ab:
+
+
+
+---
+
+- :id: 01a28828-b1f9-73bc-9c45-1e5b3d7f8c2e, en-ru, en
+- :globe_with_meridians: asdf
+- :ru: asdf
+- :ab:
+- :ab:
+
+
+
+---
+
+- :id: 01a28828-c20a-74cd-8d56-2f6c4e8a9d3f, en-ru, en
+- :globe_with_meridians: asdf
+- :ru: asdf
+- :ab:
+- :ab:
+
+
+
+---
+
+- :id: 01a28828-d31b-75de-9e67-3a7d5f9b0e40, en-ru, en
+- :globe_with_meridians: asdf
+- :ru: asdf
+- :ab:
+- :ab:
+
+
+
+---
+
+- :id: 01a28828-e42c-76ef-8f78-4b8e6a0c1f51, en-ru, en
+- :globe_with_meridians: asdf
+- :ru: asdf
+- :ab:
+- :ab:
+
+
+
+---
+
+- :id: 01a28828-f53d-77f0-9a89-5c9f7b1d2a62, en-ru, en
+- :globe_with_meridians: asdf
+- :ru: asdf
+- :ab:
+- :ab:
