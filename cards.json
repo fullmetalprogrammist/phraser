@@ -202,13 +202,10 @@
         }
       ],
       "dictionary": [
-        "outcome - результат, исход",
+        "outcome - результат / исход",
         "serially - последовательно"
       ],
-      "commentary": [
-        "Здесь можно написать какие-нибудь дополнительные объяснения к словам / выражениям.",
-        "Если простого перевода не достаточно и требуется дополнительный контекст - это идеальное место, чтобы разместить всю нужную дополнительную информацию."
-      ]
+      "commentary": []
     },
     {
       "id": "01a28826-a72d-7b4f-9c2e-3a7d5f9b0c12",
@@ -220,7 +217,7 @@
       },
       "phrases": [
         {
-          "en": "All three anomalies can occur, but the first two are the most common and the most challenging.",
+          "en": "All three anomalies can occur, but the first two are the most common and <b>the most challenging</b>.",
           "ru": ""
         }
       ],
@@ -239,12 +236,12 @@
       },
       "phrases": [
         {
-          "en": "Tasks or threads can be executed in an arbitrary order in unstructured concurrency.",
+          "en": "Tasks or threads can be executed in an <b>arbitrary order</b> in unstructured concurrency.",
           "ru": ""
         }
       ],
       "dictionary": [
-        "arbitrary - произвольный"
+        "arbitrary order - произвольный порядок"
       ],
       "commentary": []
     },
@@ -258,7 +255,7 @@
       },
       "phrases": [
         {
-          "en": "These classes provide a means of executing tasks concurrently.",
+          "en": "These classes provide <b>a means</b> of executing tasks concurrently.",
           "ru": ""
         }
       ],
@@ -279,12 +276,13 @@
       },
       "phrases": [
         {
-          "en": "The forkjoinpool also comprises a predefined number of working threads.",
+          "en": "The forkjoinpool also <b>comprises</b> a <b>predefined</b> number of working threads.",
           "ru": ""
         }
       ],
       "dictionary": [
-        "comprises - включает в себя / содержит"
+        "comprises - включает в себя / содержит",
+        "predefined -"
       ],
       "commentary": []
     },
@@ -298,7 +296,7 @@
       },
       "phrases": [
         {
-          "en": "This Future represents the eventual result of the asyncronous computation.",
+          "en": "This Future represents the <b>eventual result</b> of the asynchronous computation.",
           "ru": ""
         }
       ],
@@ -317,13 +315,14 @@
       },
       "phrases": [
         {
-          "en": "That's why it's paramount to inderstand how to configure and utilize existing thread pods effectively.",
+          "en": "That's why <b>it's paramount to understand</b> how to configure and utilize existing thread <b>pods</b> effectively.",
           "ru": ""
         }
       ],
       "dictionary": [
         "it's paramount to understand - крайне важно понимать",
-        "paramount - первостепенный"
+        "paramount - первостепенный",
+        "pods -"
       ],
       "commentary": []
     },
@@ -337,7 +336,7 @@
       },
       "phrases": [
         {
-          "en": "This is the maximum time that excess idle threads will wait for new tasks before terminating.",
+          "en": "This is the maximum time that <b>excess</b> idle threads will wait for new tasks before terminating.",
           "ru": ""
         }
       ],
@@ -357,7 +356,7 @@
       },
       "phrases": [
         {
-          "en": "Threadlocal variables in java offer a way to confine data to a specific thread.",
+          "en": "Threadlocal variables in java offer a way to <b>confine</b> data to a specific thread.",
           "ru": ""
         }
       ],
@@ -376,7 +375,7 @@
       },
       "phrases": [
         {
-          "en": "So far, we have learned the benefits of virtual threads.",
+          "en": "<b>So far</b>, we have learned the benefits of virtual threads.",
           "ru": ""
         }
       ],
@@ -395,12 +394,13 @@
       },
       "phrases": [
         {
-          "en": "Meticulously release premits within a finally block.",
+          "en": "<b>Meticulously</b> release <b>permits</b> within a finally block.",
           "ru": ""
         }
       ],
       "dictionary": [
-        "meticulously - тщательно"
+        "meticulously - тщательно / дотошно",
+        "permits -"
       ],
       "commentary": []
     },
@@ -414,11 +414,12 @@
       },
       "phrases": [
         {
-          "en": "Let's explore some common scenarios where this syncronization mechanism proves invaluable.",
+          "en": "Let's explore some common scenarios where this synchronization mechanism <b>proves invaluable</b>.",
           "ru": ""
         }
       ],
       "dictionary": [
+        "proves invaluable - оказывается бесценным",
         "invaluable - бесценный / неоценимый"
       ],
       "commentary": []
@@ -433,7 +434,7 @@
       },
       "phrases": [
         {
-          "en": "Graceful degradation is better than hanging indefinitely.",
+          "en": "<b>Graceful degradation</b> is better than hanging <b>indefinitely</b>.",
           "ru": ""
         }
       ],
@@ -455,7 +456,7 @@
       },
       "phrases": [
         {
-          "en": "Timeouts prevent indefinite blocking and improve system resilience.",
+          "en": "Timeouts prevent <b>indefinite blocking</b> and improve system <b>resilience</b>.",
           "ru": ""
         }
       ],
@@ -477,7 +478,7 @@
       },
       "phrases": [
         {
-          "en": "Modern applications frequently demand the ability to handle multiple tasks simultaneously while aggregating their results efificiently.",
+          "en": "Modern applications frequently <b>demand</b> the ability to handle multiple tasks simultaneously <b>while</b> aggregating their results efficiently.",
           "ru": ""
         }
       ],
@@ -497,7 +498,7 @@
       },
       "phrases": [
         {
-          "en": "Virtual threads can offer dramatic improvements in throughput.",
+          "en": "Virtual threads can offer <b>dramatic improvements</b> in throughput.",
           "ru": ""
         }
       ],
@@ -516,7 +517,7 @@
       },
       "phrases": [
         {
-          "en": "The practical implications.",
+          "en": "The practical <b>implications</b>.",
           "ru": ""
         }
       ],
@@ -535,7 +536,7 @@
       },
       "phrases": [
         {
-          "en": "Eventually, OS resources will be constrained and thread management overhead becomes the bottleneck.",
+          "en": "<b>Eventually</b>, OS resources will be constrained and thread management overhead becomes the bottleneck.",
           "ru": ""
         }
       ],
@@ -554,7 +555,7 @@
       },
       "phrases": [
         {
-          "en": "This is an important caveat.",
+          "en": "This is an important <b>caveat</b>.",
           "ru": ""
         }
       ],
@@ -573,7 +574,7 @@
       },
       "phrases": [
         {
-          "en": "Modern CPUs use cache coherence protocols to ensure all cores see a consistent view of memory.",
+          "en": "Modern CPUs use cache <b>coherence protocols</b> to ensure all cores see a <b>consistent view</b> of memory.",
           "ru": ""
         }
       ],
@@ -593,13 +594,13 @@
       },
       "phrases": [
         {
-          "en": "Now let's address the outstanding obstacles of Executors package.",
+          "en": "Now <b>let's address</b> the <b>outstanding obstacles</b> of Executors package.",
           "ru": ""
         }
       ],
       "dictionary": [
         "let's address -",
-        "outstanding -"
+        "outstanding obstacles -"
       ],
       "commentary": []
     },
@@ -613,7 +614,7 @@
       },
       "phrases": [
         {
-          "en": "Threads will be created in abundance, leading to out of memory exceptions.",
+          "en": "Threads will be created in <b>abundance</b>, leading to out of memory exceptions.",
           "ru": ""
         }
       ],
@@ -632,7 +633,7 @@
       },
       "phrases": [
         {
-          "en": "Threads provide substantial benefits in web-application scalability.",
+          "en": "Threads provide <b>substantial</b> benefits in web-application scalability.",
           "ru": ""
         }
       ],
@@ -651,11 +652,12 @@
       },
       "phrases": [
         {
-          "en": "This line of reasoning is a bit slippery.",
+          "en": "This <b>line of reasoning</b> is a bit slippery.",
           "ru": ""
         }
       ],
       "dictionary": [
+        "line of reasoning -",
         "reasoning -"
       ],
       "commentary": []
@@ -670,12 +672,13 @@
       },
       "phrases": [
         {
-          "en": "This is particularry helpfull when we have large numbers of simultaneous connections.",
+          "en": "This is <b>particularly</b> helpful when we have large numbers of simultaneous connections.",
           "ru": ""
         }
       ],
       "dictionary": [
-        "particularry -"
+        "particularly -",
+        "particularly helpful -"
       ],
       "commentary": []
     },
@@ -689,7 +692,7 @@
       },
       "phrases": [
         {
-          "en": "The start method subsequently calls the run method in a new thread of execution.",
+          "en": "The start method <b>subsequently</b> calls the run method in a new thread of execution.",
           "ru": ""
         }
       ],
@@ -708,7 +711,7 @@
       },
       "phrases": [
         {
-          "en": "This foundational API has remained unchanged for nearly three decades, demonstrating its robust design.",
+          "en": "This foundational API has remained unchanged for nearly three decades, demonstrating its <b>robust</b> design.",
           "ru": ""
         }
       ],
@@ -727,12 +730,12 @@
       },
       "phrases": [
         {
-          "en": "Lambda expressions made the Runnable implementation even more concise, since it's a functional interface.",
+          "en": "Lambda expressions made the Runnable implementation even more <b>concise</b>, since it's a functional interface.",
           "ru": ""
         }
       ],
       "dictionary": [
-        "consise -"
+        "concise -"
       ],
       "commentary": []
     },
@@ -746,15 +749,14 @@
       },
       "phrases": [
         {
-          "en": "By leveraging multiple threads, these applications can perform multiple tasks simultaneously, thereby improving throughput and responsiveness.",
+          "en": "By <b>leveraging</b> multiple threads, these applications can perform multiple tasks <b>simultaneously</b>, <b>thereby</b> improving throughput and responsiveness.",
           "ru": ""
         }
       ],
       "dictionary": [
         "leveraging -",
         "simultaneously -",
-        "thereby -",
-        "throughput -"
+        "thereby -"
       ],
       "commentary": []
     },
@@ -768,7 +770,7 @@
       },
       "phrases": [
         {
-          "en": "Easier to implement consistent error handling.",
+          "en": "Easier to implement <b>consistent</b> error handling.",
           "ru": ""
         }
       ],
@@ -787,7 +789,7 @@
       },
       "phrases": [
         {
-          "en": "May use multiple queues to reduce contention.",
+          "en": "May use multiple queues to reduce <b>contention</b>.",
           "ru": ""
         }
       ],
@@ -806,7 +808,7 @@
       },
       "phrases": [
         {
-          "en": "Actions taken by the asynchronous computation happens before actions following the corresponding Future.get() in another thread.",
+          "en": "Actions <b>taken by</b> the asynchronous computation happens before actions <b>following the</b> corresponding Future.get() in another thread.",
           "ru": ""
         }
       ],
@@ -826,7 +828,7 @@
       },
       "phrases": [
         {
-          "en": "Cansellation of a future need not abruptly terminate its computation.",
+          "en": "Cansellation of a future need not <b>abruptly</b> terminate its computation.",
           "ru": ""
         }
       ],
