@@ -442,7 +442,7 @@
         "indefinitely - бессрочно / на неопределенный срок"
       ],
       "commentary": [
-        "graceful - базовое значение \"изящный / грациозный\", но в технической среде имеет устоявшееся значение \"плавный\", \"постепенный\", \"без резкого скачка\""
+        "graceful - базовое значение \"изящный / грациозный\", но в технической среде имеет устоявшееся значение \"плавный\", \"постепенный\", \"без резкого скачка\"."
       ]
     },
     {
@@ -455,15 +455,17 @@
       },
       "phrases": [
         {
-          "en": "asdf",
-          "ru": "asdf"
+          "en": "Timeouts prevent indefinite blocking and improve system resilience.",
+          "ru": ""
         }
       ],
       "dictionary": [
-        "",
-        ""
+        "indefinite blocking - бессрочная блокировка",
+        "resilience - устойчивость"
       ],
-      "commentary": []
+      "commentary": [
+        "indefinite blocking - это именно \"бессрочная\" блокировка, а не \"бесконечная\". Бесконечная было бы infinite. А тут именно блокирование на неопределенный срок, не обязательно бесконечное."
+      ]
     },
     {
       "id": "01a28827-c20a-74cd-8f56-6b0e8a2c39ef",
@@ -475,13 +477,13 @@
       },
       "phrases": [
         {
-          "en": "asdf",
-          "ru": "asdf"
+          "en": "Modern applications frequently demand the ability to handle multiple tasks simultaneously while aggregating their results efificiently.",
+          "ru": ""
         }
       ],
       "dictionary": [
-        "",
-        ""
+        "demand -",
+        "while -"
       ],
       "commentary": []
     },
@@ -495,13 +497,12 @@
       },
       "phrases": [
         {
-          "en": "asdf",
-          "ru": "asdf"
+          "en": "Virtual threads can offer dramatic improvements in throughput.",
+          "ru": ""
         }
       ],
       "dictionary": [
-        "",
-        ""
+        "dramatic improvements -"
       ],
       "commentary": []
     },
@@ -515,13 +516,12 @@
       },
       "phrases": [
         {
-          "en": "asdf",
-          "ru": "asdf"
+          "en": "The practical implications.",
+          "ru": ""
         }
       ],
       "dictionary": [
-        "",
-        ""
+        "implications -"
       ],
       "commentary": []
     },
@@ -535,13 +535,12 @@
       },
       "phrases": [
         {
-          "en": "asdf",
-          "ru": "asdf"
+          "en": "Eventually, OS resources will be constrained and thread management overhead becomes the bottleneck.",
+          "ru": ""
         }
       ],
       "dictionary": [
-        "",
-        ""
+        "eventually -"
       ],
       "commentary": []
     },
@@ -555,13 +554,12 @@
       },
       "phrases": [
         {
-          "en": "asdf",
-          "ru": "asdf"
+          "en": "This is an important caveat.",
+          "ru": ""
         }
       ],
       "dictionary": [
-        "",
-        ""
+        "caveat -"
       ],
       "commentary": []
     },
@@ -575,13 +573,13 @@
       },
       "phrases": [
         {
-          "en": "asdf",
-          "ru": "asdf"
+          "en": "Modern CPUs use cache coherence protocols to ensure all cores see a consistent view of memory.",
+          "ru": ""
         }
       ],
       "dictionary": [
-        "",
-        ""
+        "coherence -",
+        "consistent -"
       ],
       "commentary": []
     },
@@ -595,13 +593,13 @@
       },
       "phrases": [
         {
-          "en": "asdf",
-          "ru": "asdf"
+          "en": "Now let's address the outstanding obstacles of Executors package.",
+          "ru": ""
         }
       ],
       "dictionary": [
-        "",
-        ""
+        "let's address -",
+        "outstanding -"
       ],
       "commentary": []
     },
@@ -615,13 +613,12 @@
       },
       "phrases": [
         {
-          "en": "asdf",
-          "ru": "asdf"
+          "en": "Threads will be created in abundance, leading to out of memory exceptions.",
+          "ru": ""
         }
       ],
       "dictionary": [
-        "",
-        ""
+        "abundance -"
       ],
       "commentary": []
     },
@@ -635,13 +632,12 @@
       },
       "phrases": [
         {
-          "en": "asdf",
-          "ru": "asdf"
+          "en": "Threads provide substantial benefits in web-application scalability.",
+          "ru": ""
         }
       ],
       "dictionary": [
-        "",
-        ""
+        "substantial -"
       ],
       "commentary": []
     },
@@ -655,13 +651,12 @@
       },
       "phrases": [
         {
-          "en": "asdf",
-          "ru": "asdf"
+          "en": "This line of reasoning is a bit slippery.",
+          "ru": ""
         }
       ],
       "dictionary": [
-        "",
-        ""
+        "reasoning -"
       ],
       "commentary": []
     },
@@ -675,13 +670,12 @@
       },
       "phrases": [
         {
-          "en": "asdf",
-          "ru": "asdf"
+          "en": "This is particularry helpfull when we have large numbers of simultaneous connections.",
+          "ru": ""
         }
       ],
       "dictionary": [
-        "",
-        ""
+        "particularry -"
       ],
       "commentary": []
     },
@@ -695,13 +689,12 @@
       },
       "phrases": [
         {
-          "en": "asdf",
-          "ru": "asdf"
+          "en": "The start method subsequently calls the run method in a new thread of execution.",
+          "ru": ""
         }
       ],
       "dictionary": [
-        "",
-        ""
+        "subsequently -"
       ],
       "commentary": []
     },
@@ -715,13 +708,12 @@
       },
       "phrases": [
         {
-          "en": "asdf",
-          "ru": "asdf"
+          "en": "This foundational API has remained unchanged for nearly three decades, demonstrating its robust design.",
+          "ru": ""
         }
       ],
       "dictionary": [
-        "",
-        ""
+        "robust -"
       ],
       "commentary": []
     },
@@ -735,13 +727,12 @@
       },
       "phrases": [
         {
-          "en": "asdf",
-          "ru": "asdf"
+          "en": "Lambda expressions made the Runnable implementation even more concise, since it's a functional interface.",
+          "ru": ""
         }
       ],
       "dictionary": [
-        "",
-        ""
+        "consise -"
       ],
       "commentary": []
     },
@@ -755,13 +746,15 @@
       },
       "phrases": [
         {
-          "en": "asdf",
-          "ru": "asdf"
+          "en": "By leveraging multiple threads, these applications can perform multiple tasks simultaneously, thereby improving throughput and responsiveness.",
+          "ru": ""
         }
       ],
       "dictionary": [
-        "",
-        ""
+        "leveraging -",
+        "simultaneously -",
+        "thereby -",
+        "throughput -"
       ],
       "commentary": []
     },
@@ -775,13 +768,12 @@
       },
       "phrases": [
         {
-          "en": "asdf",
-          "ru": "asdf"
+          "en": "Easier to implement consistent error handling.",
+          "ru": ""
         }
       ],
       "dictionary": [
-        "",
-        ""
+        "consistent -"
       ],
       "commentary": []
     },
@@ -795,13 +787,12 @@
       },
       "phrases": [
         {
-          "en": "asdf",
-          "ru": "asdf"
+          "en": "May use multiple queues to reduce contention.",
+          "ru": ""
         }
       ],
       "dictionary": [
-        "",
-        ""
+        "contention -"
       ],
       "commentary": []
     },
@@ -815,13 +806,13 @@
       },
       "phrases": [
         {
-          "en": "asdf",
-          "ru": "asdf"
+          "en": "Actions taken by the asynchronous computation happens before actions following the corresponding Future.get() in another thread.",
+          "ru": ""
         }
       ],
       "dictionary": [
-        "",
-        ""
+        "taken by -",
+        "following the -"
       ],
       "commentary": []
     },
@@ -835,33 +826,12 @@
       },
       "phrases": [
         {
-          "en": "asdf",
-          "ru": "asdf"
+          "en": "Cansellation of a future need not abruptly terminate its computation.",
+          "ru": ""
         }
       ],
       "dictionary": [
-        "",
-        ""
-      ],
-      "commentary": []
-    },
-    {
-      "id": "01a28828-f53d-77f0-9a89-5c9f7b1d2a62",
-      "topicId": "content/programming.md",
-      "lang": {
-        "source": "en",
-        "target": "ru",
-        "default": "en"
-      },
-      "phrases": [
-        {
-          "en": "asdf",
-          "ru": "asdf"
-        }
-      ],
-      "dictionary": [
-        "",
-        ""
+        "abruptly -"
       ],
       "commentary": []
     }
