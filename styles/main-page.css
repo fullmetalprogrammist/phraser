@@ -354,3 +354,49 @@ body {
         font-size: 20px;
     }
 }
+
+
+
+/* ============================================================
+   Панель «Развернуть / Свернуть все»
+   ============================================================ */
+
+.topics-toolbar {
+    display: flex;
+    gap: 8px;
+    margin: 0 0 12px;
+    width: 100%;
+    max-width: 560px;
+    justify-content: center;
+}
+
+.topics-toolbar .toolbar-btn {
+    padding: 6px 12px;
+    border: 1px solid #dcdcdc;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #1e1e1e;
+    font-family: inherit;
+    font-size: 0.9em;
+    cursor: pointer;
+}
+
+.topics-toolbar .toolbar-btn:hover {
+    background: #e8f1fb;
+    border-color: #0078d4;
+}
+
+.topics-toolbar .toolbar-btn:active {
+    background: #cfe0f3;
+}
+
+@media (max-width: 520px) {
+    .topics-toolbar {
+        max-width: 100%;
+    }
+
+    .topics-toolbar .toolbar-btn {
+        flex: 1 1 0;
+        padding: 8px 10px;
+    }
+}

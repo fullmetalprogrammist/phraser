@@ -8,7 +8,11 @@
 </head>
 <body>
     <div class="container">
-        <h1 id="topics-title">Список тем, по которым есть карточки</h1>
+        <div class="topics-toolbar">
+            <button type="button" id="expand-all" class="toolbar-btn">Развернуть все</button>
+            <button type="button" id="collapse-all" class="toolbar-btn">Свернуть все</button>
+        </div>
+
         <div id="topics"></div>
     </div>
 
@@ -80,6 +84,37 @@
 
             return ul;
         }
+
+        // ---- Свернуть / развернуть все ----
+
+        function setAllCollapsed(collapsed) {
+            const root = document.getElementById('topics');
+            const items = root.querySelectorAll('.topics-list li');
+
+            for (const li of items) {
+                const childrenUl = li.querySelector(':scope > .topics-list');
+                if (!childrenUl) continue;
+
+                li.classList.toggle('collapsed', collapsed);
+                childrenUl.style.display = collapsed ? 'none' : '';
+
+                const toggle = li.querySelector(':scope > .toggle-slot > .toggle-btn');
+                if (toggle) {
+                    toggle.querySelector('.material-icons').textContent =
+                        collapsed ? 'chevron_right' : 'expand_more';
+                }
+            }
+        }
+
+        document.getElementById('expand-all').addEventListener('click', () => {
+            setAllCollapsed(false);
+        });
+
+        document.getElementById('collapse-all').addEventListener('click', () => {
+            setAllCollapsed(true);
+        });
+
+        // ---- Загрузка ----
 
         fetch(TOPICS_URL)
             .then(r => {
