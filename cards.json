@@ -5,6 +5,39 @@
     "type": "folder",
     "children": [
       {
+        "id": "content/языки",
+        "title": "языки",
+        "type": "folder",
+        "children": [
+          {
+            "id": "content/языки/Немецкий.md",
+            "title": "Немецкий",
+            "type": "file",
+            "children": [
+              {
+                "id": "content/языки/Немецкий.md/части тела",
+                "title": "Части тела",
+                "type": "header",
+                "children": [
+                  {
+                    "id": "content/языки/Немецкий.md/части тела/голова",
+                    "title": "Голова",
+                    "type": "header",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "content/языки/Немецкий.md/приветствия",
+                "title": "Приветствия",
+                "type": "header",
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
         "id": "content/movies",
         "title": "movies",
         "type": "folder",
@@ -27,6 +60,88 @@
   },
   "card": [
     {
+      "id": "01a28747d980",
+      "topicId": "content/языки/Немецкий.md/части тела/голова",
+      "lang": {
+        "source": "de",
+        "target": "ru",
+        "default": "ru"
+      },
+      "phrases": [
+        {
+          "de": "die Stirn",
+          "ru": "Лоб"
+        }
+      ],
+      "dictionary": [],
+      "commentary": []
+    },
+    {
+      "id": "01a287499237",
+      "topicId": "content/языки/Немецкий.md/части тела/голова",
+      "lang": {
+        "source": "de",
+        "target": "ru",
+        "default": "ru"
+      },
+      "phrases": [
+        {
+          "de": "die Nase",
+          "ru": "Нос"
+        }
+      ],
+      "dictionary": [],
+      "commentary": []
+    },
+    {
+      "id": "01a2874c2dca",
+      "topicId": "content/языки/Немецкий.md/приветствия",
+      "lang": {
+        "source": "de",
+        "target": "ru",
+        "default": "ru"
+      },
+      "phrases": [
+        {
+          "de": "Hallo",
+          "ru": "Здравствуйте"
+        }
+      ],
+      "dictionary": [],
+      "commentary": [
+        "Нейтральное вежливое приветствие без привязки ко времени. Можно говорить людям старше, незнакомым"
+      ]
+    },
+    {
+      "id": "01a28750e880",
+      "topicId": "content/языки/Немецкий.md/приветствия",
+      "lang": {
+        "source": "de",
+        "target": "ru",
+        "default": "ru"
+      },
+      "phrases": [
+        {
+          "de": "Guten Morgen",
+          "ru": "Доброе утро"
+        },
+        {
+          "de": "Guten Tag",
+          "ru": "Добрый день"
+        },
+        {
+          "de": "Guten Abend",
+          "ru": "Добрый вечер"
+        }
+      ],
+      "dictionary": [],
+      "commentary": [
+        "Утро до 11:00",
+        "День с 11:00 до 18:00",
+        "Вечер после 18:00"
+      ]
+    },
+    {
       "id": "01a27fa3e4cf",
       "topicId": "content/movies/dumb and dumber.md",
       "lang": {
@@ -37,7 +152,7 @@
       "phrases": [
         {
           "en": "- We used to be best friends.",
-          "ru": "- Мы были лучшими друзьями."
+          "ru": "- Раньше мы были лучшими друзьями."
         },
         {
           "en": "- Yeah, until he turned into a backstabber.",
@@ -45,7 +160,7 @@
         },
         {
           "en": "- Me a backstabber? You got a lot of nerve.",
-          "ru": "- Я предатель? Ну и наглость!"
+          "ru": "- Я предатель? Ну ты и наглец!"
         }
       ],
       "dictionary": [],
@@ -91,7 +206,8 @@
         "serially - последовательно"
       ],
       "commentary": [
-        "Здесь можно написать какие-нибудь дополнительные объяснения к словам / выражениям."
+        "Здесь можно написать какие-нибудь дополнительные объяснения к словам / выражениям.",
+        "Если простого перевода не достаточно и требуется дополнительный контекст - это идеальное место, чтобы разместить всю нужную дополнительную информацию."
       ]
     }
   ]

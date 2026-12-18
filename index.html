@@ -15,6 +15,15 @@
     <script>
         const TOPICS_URL = '/phraser/cards.json';
 
+        function iconForType(type) {
+            switch (type) {
+                case 'folder': return 'folder';
+                case 'file': return 'description';
+                case 'header': return 'push_pin';
+                default: return 'label';
+            }
+        }
+
         function renderTopics(nodes, container, depth = 0) {
             const ul = document.createElement('ul');
             ul.className = 'topics-list';
@@ -23,26 +32,39 @@
                 const li = document.createElement('li');
 
                 const hasChildren = node.children && node.children.length;
-                let toggle = null;
 
-                // Кнопка-иконка слева от сущности (только у папок)
+                // Контейнер под кнопку — всегда, чтобы отступы были одинаковые
+                const toggleSlot = document.createElement('span');
+                toggleSlot.className = 'toggle-slot';
+
                 if (hasChildren) {
-                    toggle = document.createElement('button');
+                    const toggle = document.createElement('button');
                     toggle.type = 'button';
                     toggle.className = 'toggle-btn';
                     toggle.innerHTML = '<span class="material-icons">expand_more</span>';
-                    li.appendChild(toggle);
+                    toggleSlot.appendChild(toggle);
                 }
+                li.appendChild(toggleSlot);
 
+                // Иконка типа
+                const icon = document.createElement('span');
+                icon.className = 'type-icon material-icons';
+                icon.dataset.type = node.type;
+                icon.textContent = iconForType(node.type);
+                li.appendChild(icon);
+
+                // Ссылка
                 const a = document.createElement('a');
                 a.href = '/phraser/cards.html?topicId=' + encodeURIComponent(node.id);
                 a.textContent = node.title;
                 li.appendChild(a);
 
+                // Дети + обработчик
                 if (hasChildren) {
                     const childrenUl = renderTopics(node.children, container, depth + 1);
                     li.appendChild(childrenUl);
 
+                    const toggle = toggleSlot.querySelector('.toggle-btn');
                     toggle.addEventListener('click', (e) => {
                         e.preventDefault();
                         e.stopPropagation();

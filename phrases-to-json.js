@@ -65,16 +65,83 @@ function buildTopicTree(dir, rootId) {
   return node;
 }
 
+// ---------- Слаги для header-тем ----------
+
+function slugify(str) {
+  return String(str)
+    .trim()
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s-]/gu, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 // ---------- Парсинг блоков ----------
 
 function parseBlocks(markdown) {
-  const cards = [];
-  const blocks = markdown.split(/^\s*---\s*$/m);
-  for (const block of blocks) {
-    const card = parseBlock(block);
-    if (card) cards.push(card);
+  // Возвращает массив { card, headings }, где headings — стек
+  // заголовков, актуальный на момент начала блока.
+  const result = [];
+  const lines = markdown.split(/\r?\n/);
+
+  // разбиваем на блоки вручную, отслеживая заголовки
+  let blockLines = [];
+  let headingStack = []; // [{ level, text, slug }]
+  let inFence = false;
+  let fenceMarker = null;
+
+  const flushBlock = () => {
+    if (blockLines.length === 0) return;
+    const blockText = blockLines.join('\n');
+    const card = parseBlock(blockText);
+    if (card) {
+      // снимок стека на момент блока
+      result.push({ card, headings: headingStack.map(h => ({ ...h })) });
+    }
+    blockLines = [];
+  };
+
+  for (const rawLine of lines) {
+    // не трогаем содержимое code-блоков
+    const fenceMatch = rawLine.match(/^\s*(```+|~~~+)/);
+    if (fenceMatch) {
+      if (!inFence) {
+        inFence = true;
+        fenceMarker = fenceMatch[1][0];
+      } else if (fenceMatch[1][0] === fenceMarker) {
+        inFence = false;
+        fenceMarker = null;
+      }
+      blockLines.push(rawLine);
+      continue;
+    }
+
+    if (!inFence) {
+      const hMatch = rawLine.match(/^(#{1,6})\s+(.*?)\s*#*\s*$/);
+      if (hMatch) {
+        flushBlock();
+        const level = hMatch[1].length;
+        const text = hMatch[2].trim();
+        // убираем из стека всё, что >= level
+        while (headingStack.length && headingStack[headingStack.length - 1].level >= level) {
+          headingStack.pop();
+        }
+        headingStack.push({ level, text, slug: slugify(text) });
+        continue;
+      }
+
+      // разделитель блоков
+      if (/^\s*---\s*$/.test(rawLine)) {
+        flushBlock();
+        continue;
+      }
+    }
+
+    blockLines.push(rawLine);
   }
-  return cards;
+  flushBlock();
+
+  return result;
 }
 
 function parseBlock(block) {
@@ -85,8 +152,6 @@ function parseBlock(block) {
   const quoteLines = [];
   let inQuote = false;
 
-  // Единый список «половинок» в порядке появления в блоке
-  // каждый элемент: { lang: 'source' | 'target', text: string }
   const phraseTokens = [];
 
   for (const rawLine of lines) {
@@ -143,15 +208,11 @@ function parseBlock(block) {
   const [sourceLang, targetLang] = langPair.split('-').map(s => s.trim());
   if (!cardId || !sourceLang || !targetLang) return null;
 
-  // Сборка фраз из последовательности токенов
   const phrases = [];
   for (const token of phraseTokens) {
     if (token.lang === 'source') {
-      // source-строка всегда начинает новую фразу
       phrases.push({ [sourceLang]: token.text, [targetLang]: '' });
     } else {
-      // target-строка прикрепляется к последней фразе,
-      // у которой ещё пустой target
       let attached = false;
       for (let i = phrases.length - 1; i >= 0; i--) {
         if (!phrases[i][targetLang]) {
@@ -160,7 +221,6 @@ function parseBlock(block) {
           break;
         }
       }
-      // если все фразы уже имеют перевод — начинаем новую «пустую» с target
       if (!attached) {
         phrases.push({ [sourceLang]: '', [targetLang]: token.text });
       }
@@ -190,6 +250,81 @@ function parseBlock(block) {
   };
 }
 
+// ---------- Построение header-тем ----------
+
+/**
+ * Строит дерево header-тем для одного файла.
+ * @param {string} fileTopicId  id файла-темы (например, "content/хозяйство/Кулинария.md")
+ * @param {Array<{card: object, headings: Array<{level:number,text:string,slug:string}>}>} parsed
+ * @param {number} maxLevel     0 — все уровни; N — только 1..N
+ * @returns {{ node: object, cards: Array<object> }}
+ */
+function buildHeaderTopics(fileTopicId, parsed, maxLevel) {
+  const fileTitle = fileTopicId.split('/').pop().replace(/\.md$/i, '');
+  const rootNode = {
+    id: fileTopicId,
+    title: fileTitle,
+    type: 'file',
+    children: [],
+  };
+
+  // Все карточки, у которых нет заголовков (или они отфильтрованы) — в корень файла
+  const rootCards = [];
+  // Карты id темы -> массив карточек
+  const cardsByTopicId = new Map();
+  const addCard = (topicId, card) => {
+    if (!cardsByTopicId.has(topicId)) cardsByTopicId.set(topicId, []);
+    cardsByTopicId.get(topicId).push(card);
+  };
+
+  // Индекс узлов по id (для быстрого поиска/создания)
+  const nodeById = new Map();
+  nodeById.set(fileTopicId, rootNode);
+
+  const getOrCreateHeaderNode = (parentNode, heading) => {
+    const id = parentNode.id + '/' + heading.slug;
+    let node = nodeById.get(id);
+    if (!node) {
+      node = {
+        id,
+        title: heading.text,
+        type: 'header',
+        children: [],
+      };
+      parentNode.children.push(node);
+      nodeById.set(id, node);
+    }
+    return node;
+  };
+
+  for (const { card, headings } of parsed) {
+    const filtered = headings.filter(h => maxLevel === 0 || h.level <= maxLevel);
+
+    if (filtered.length === 0) {
+      addCard(fileTopicId, card);
+      continue;
+    }
+
+    // Строим/находим цепочку узлов по заголовкам
+    let parent = rootNode;
+    for (const h of filtered) {
+      parent = getOrCreateHeaderNode(parent, h);
+    }
+    addCard(parent.id, card);
+  }
+
+  // Собираем итоговый список карточек с topicId
+  const cards = [];
+  for (const [topicId, list] of cardsByTopicId) {
+    for (const card of list) {
+      const { id, ...rest } = card;
+      cards.push({ id, topicId, ...rest });
+    }
+  }
+
+  return { node: rootNode, cards };
+}
+
 // ---------- main ----------
 
 function main() {
@@ -201,25 +336,45 @@ function main() {
   const topicsRoot = buildTopicTree(CONTENT_DIR, 'content');
 
   const allCards = [];
-  const walk = (node) => {
+
+  const walk = (node, parentNode) => {
     if (node.type === 'file') {
       const full = path.resolve(process.cwd(), node.id);
       try {
         const raw = fs.readFileSync(full, 'utf8');
-        const { body } = readFrontMatter(raw);
-        const cards = parseBlocks(body);
-        for (const card of cards) {
-          // topicId сразу после id
-          const { id, ...rest } = card;
-          allCards.push({ id, topicId: node.id, ...rest });
+        const { data, body } = readFrontMatter(raw);
+
+        // headers может быть "0", "1", ... (строка из front matter)
+        const headersRaw = data.headers;
+        const headersNum = headersRaw !== undefined && headersRaw !== ''
+          ? Number.parseInt(String(headersRaw), 10)
+          : null;
+
+        const parsed = parseBlocks(body);
+
+        if (headersNum !== null && Number.isFinite(headersNum) && headersNum >= 0) {
+          // Строим header-темы и заменяем file-узел на расширенный
+          const { node: fileNode, cards } = buildHeaderTopics(node.id, parsed, headersNum);
+          // заменяем узел в дереве
+          replaceChild(parentNode, node, fileNode);
+          for (const c of cards) allCards.push(c);
+        } else {
+          // Старое поведение: все карточки — в тему файла
+          for (const { card } of parsed) {
+            const { id, ...rest } = card;
+            allCards.push({ id, topicId: node.id, ...rest });
+          }
         }
       } catch (e) {
         console.error(`Ошибка чтения ${full}:`, e.message);
       }
     }
-    if (node.children) node.children.forEach(walk);
+    if (node.children) {
+      for (const child of node.children) walk(child, node);
+    }
   };
-  walk(topicsRoot);
+
+  walk(topicsRoot, null);
 
   const result = {
     topics: topicsRoot,
@@ -230,6 +385,20 @@ function main() {
   console.log(`Готово. Карточек: ${allCards.length}`);
   console.log(`Тем (файлов): ${countFiles(topicsRoot)}`);
   console.log(`Результат: ${OUTPUT_FILE}`);
+}
+
+function replaceChild(parent, oldChild, newChild) {
+  if (!parent || !parent.children) return;
+  const idx = parent.children.indexOf(oldChild);
+  if (idx !== -1) {
+    parent.children[idx] = newChild;
+  } else {
+    for (const c of parent.children) {
+      if (c.children && c.children.length) {
+        // ничего не делаем — поиск только по прямому родителю
+      }
+    }
+  }
 }
 
 function countFiles(node) {

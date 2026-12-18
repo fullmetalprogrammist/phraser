@@ -104,7 +104,22 @@ body {
 
 
 /* ============================================================
-   Кнопка сворачивания / разворачивания
+   Слот под кнопку сворачивания — всегда одинаковой ширины,
+   чтобы отступы у всех пунктов (папка/файл/заголовок) совпадали
+   ============================================================ */
+
+.topics-list .toggle-slot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    flex: 0 0 auto;
+}
+
+
+/* ============================================================
+   Кнопка сворачивания / разворачивания — чёрная
    ============================================================ */
 
 .topics-list .toggle-btn {
@@ -117,7 +132,7 @@ body {
     margin: 0;
     border: none;
     background: transparent;
-    color: #6d6d6d;
+    color: #1e1e1e;
     cursor: pointer;
     flex: 0 0 auto;
 }
@@ -169,10 +184,10 @@ body {
 
 
 /* ============================================================
-   Значки: папка у директории, документ у файла
+   Иконка типа темы (folder / file / header) — из JS
    ============================================================ */
 
-.topics-list a::before {
+.topics-list .type-icon {
     font-family: "Material Icons";
     font-size: 20px;
     line-height: 1;
@@ -181,21 +196,22 @@ body {
     font-feature-settings: "liga";
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    margin-right: 4px;
 }
 
-/* По умолчанию — документ (файл) */
-.topics-list a::before {
-    content: "description";
-}
-
-/* Если у li есть вложенный список — это директория */
-.topics-list li:has(> .topics-list) > a::before {
-    content: "folder";
+/* Папка — жёлтая */
+.topics-list .type-icon[data-type="folder"] {
     color: #f2c500;
 }
 
-.topics-list li:has(> .topics-list) > a:hover::before {
-    color: #d4ab00;
+/* Файл — серый */
+.topics-list .type-icon[data-type="file"] {
+    color: #6d6d6d;
+}
+
+/* Header-тема (📌) — красная */
+.topics-list .type-icon[data-type="header"] {
+    color: #d93025;
 }
 
 
@@ -269,24 +285,25 @@ body {
         border-radius: 6px;
     }
 
-    /* Ссылки: чуть крупнее для тапа, но не «жирно» */
     .topics-list a {
         gap: 6px;
         padding: 8px 10px 8px 8px;
         font-size: 0.95em;
-        /* на мобильном лучше разрешить перенос длинных названий,
-           чем обрезать их многоточием */
         white-space: normal;
         overflow: visible;
         text-overflow: clip;
         word-break: break-word;
     }
 
-    .topics-list a::before {
+    .topics-list .type-icon {
         font-size: 18px;
     }
 
-    /* Кнопка сворачивания — крупнее для пальца */
+    .topics-list .toggle-slot {
+        width: 32px;
+        height: 32px;
+    }
+
     .topics-list .toggle-btn {
         width: 32px;
         height: 32px;
@@ -296,7 +313,6 @@ body {
         font-size: 22px;
     }
 
-    /* Вложенность: уменьшаем шаг, чтобы глубокие уровни не уезжали за экран */
     .topics-list .topics-list {
         margin-left: 16px;
     }
@@ -322,6 +338,11 @@ body {
     .topics-list .topics-list > li::before {
         left: -12px;
         width: 12px;
+    }
+
+    .topics-list .toggle-slot {
+        width: 28px;
+        height: 28px;
     }
 
     .topics-list .toggle-btn {
