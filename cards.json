@@ -197,7 +197,7 @@
       },
       "phrases": [
         {
-          "en": "When an anomaly occurs, the outcome of executing sagas concurrently is different if they were executed serially.",
+          "en": "When an anomaly occurs, the <b>outcome</b> of executing sagas concurrently is different if they were executed <b>serially</b>.",
           "ru": "Когда возникает аномалия, результат конкурентного выполнения саг не такой, как если бы они выполнялись последовательно."
         }
       ],

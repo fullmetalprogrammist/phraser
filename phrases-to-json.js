@@ -76,17 +76,30 @@ function slugify(str) {
     .trim();
 }
 
+// ---------- Inline-разметка -> HTML ----------
+
+function inlineToHtml(text) {
+  if (text == null) return text;
+  let s = String(text);
+  // экранируем HTML-спецсимволы в исходном тексте
+  s = s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  // `code` -> <b>code</b>
+  s = s.replace(/`([^`]+)`/g, '<b>$1</b>');
+  // **bold** -> <b>bold</b>
+  s = s.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+  // __bold__ -> <b>bold</b>
+  s = s.replace(/__([^_]+)__/g, '<b>$1</b>');
+  return s;
+}
+
 // ---------- Парсинг блоков ----------
 
 function parseBlocks(markdown) {
-  // Возвращает массив { card, headings }, где headings — стек
-  // заголовков, актуальный на момент начала блока.
   const result = [];
   const lines = markdown.split(/\r?\n/);
 
-  // разбиваем на блоки вручную, отслеживая заголовки
   let blockLines = [];
-  let headingStack = []; // [{ level, text, slug }]
+  let headingStack = [];
   let inFence = false;
   let fenceMarker = null;
 
@@ -95,14 +108,12 @@ function parseBlocks(markdown) {
     const blockText = blockLines.join('\n');
     const card = parseBlock(blockText);
     if (card) {
-      // снимок стека на момент блока
       result.push({ card, headings: headingStack.map(h => ({ ...h })) });
     }
     blockLines = [];
   };
 
   for (const rawLine of lines) {
-    // не трогаем содержимое code-блоков
     const fenceMatch = rawLine.match(/^\s*(```+|~~~+)/);
     if (fenceMatch) {
       if (!inFence) {
@@ -122,7 +133,6 @@ function parseBlocks(markdown) {
         flushBlock();
         const level = hMatch[1].length;
         const text = hMatch[2].trim();
-        // убираем из стека всё, что >= level
         while (headingStack.length && headingStack[headingStack.length - 1].level >= level) {
           headingStack.pop();
         }
@@ -130,7 +140,6 @@ function parseBlocks(markdown) {
         continue;
       }
 
-      // разделитель блоков
       if (/^\s*---\s*$/.test(rawLine)) {
         flushBlock();
         continue;
@@ -166,21 +175,21 @@ function parseBlock(block) {
 
     const globeMatch = line.match(/^[-*]\s*:globe_with_meridians:\s*(.*)$/);
     if (globeMatch) {
-      phraseTokens.push({ lang: 'source', text: globeMatch[1].trim() });
+      phraseTokens.push({ lang: 'source', text: inlineToHtml(globeMatch[1].trim()) });
       inQuote = false;
       continue;
     }
 
     const ruMatch = line.match(/^[-*]\s*:ru:\s*(.*)$/);
     if (ruMatch) {
-      phraseTokens.push({ lang: 'target', text: ruMatch[1].trim() });
+      phraseTokens.push({ lang: 'target', text: inlineToHtml(ruMatch[1].trim()) });
       inQuote = false;
       continue;
     }
 
     const abMatch = line.match(/^[-*]\s*:ab:\s*(.*)$/);
     if (abMatch) {
-      abLines.push(abMatch[1].trim());
+      abLines.push(inlineToHtml(abMatch[1].trim()));
       inQuote = false;
       continue;
     }
@@ -188,7 +197,7 @@ function parseBlock(block) {
     const quoteMatch = rawLine.match(/^\s*>\s?(.*)$/);
     if (quoteMatch) {
       inQuote = true;
-      quoteLines.push(quoteMatch[1].trim());
+      quoteLines.push(inlineToHtml(quoteMatch[1].trim()));
       continue;
     }
 
@@ -231,9 +240,9 @@ function parseBlock(block) {
   for (const ql of quoteLines) {
     const liMatch = ql.match(/^[-*]\s+(.*)$/);
     if (liMatch) {
-      commentary.push(liMatch[1].trim());
+      commentary.push(inlineToHtml(liMatch[1].trim()));
     } else if (ql) {
-      commentary.push(ql);
+      commentary.push(inlineToHtml(ql));
     }
   }
 
@@ -252,13 +261,6 @@ function parseBlock(block) {
 
 // ---------- Построение header-тем ----------
 
-/**
- * Строит дерево header-тем для одного файла.
- * @param {string} fileTopicId  id файла-темы (например, "content/хозяйство/Кулинария.md")
- * @param {Array<{card: object, headings: Array<{level:number,text:string,slug:string}>}>} parsed
- * @param {number} maxLevel     0 — все уровни; N — только 1..N
- * @returns {{ node: object, cards: Array<object> }}
- */
 function buildHeaderTopics(fileTopicId, parsed, maxLevel) {
   const fileTitle = fileTopicId.split('/').pop().replace(/\.md$/i, '');
   const rootNode = {
@@ -268,16 +270,12 @@ function buildHeaderTopics(fileTopicId, parsed, maxLevel) {
     children: [],
   };
 
-  // Все карточки, у которых нет заголовков (или они отфильтрованы) — в корень файла
-  const rootCards = [];
-  // Карты id темы -> массив карточек
   const cardsByTopicId = new Map();
   const addCard = (topicId, card) => {
     if (!cardsByTopicId.has(topicId)) cardsByTopicId.set(topicId, []);
     cardsByTopicId.get(topicId).push(card);
   };
 
-  // Индекс узлов по id (для быстрого поиска/создания)
   const nodeById = new Map();
   nodeById.set(fileTopicId, rootNode);
 
@@ -305,7 +303,6 @@ function buildHeaderTopics(fileTopicId, parsed, maxLevel) {
       continue;
     }
 
-    // Строим/находим цепочку узлов по заголовкам
     let parent = rootNode;
     for (const h of filtered) {
       parent = getOrCreateHeaderNode(parent, h);
@@ -313,7 +310,6 @@ function buildHeaderTopics(fileTopicId, parsed, maxLevel) {
     addCard(parent.id, card);
   }
 
-  // Собираем итоговый список карточек с topicId
   const cards = [];
   for (const [topicId, list] of cardsByTopicId) {
     for (const card of list) {
@@ -344,7 +340,6 @@ function main() {
         const raw = fs.readFileSync(full, 'utf8');
         const { data, body } = readFrontMatter(raw);
 
-        // headers может быть "0", "1", ... (строка из front matter)
         const headersRaw = data.headers;
         const headersNum = headersRaw !== undefined && headersRaw !== ''
           ? Number.parseInt(String(headersRaw), 10)
@@ -353,13 +348,10 @@ function main() {
         const parsed = parseBlocks(body);
 
         if (headersNum !== null && Number.isFinite(headersNum) && headersNum >= 0) {
-          // Строим header-темы и заменяем file-узел на расширенный
           const { node: fileNode, cards } = buildHeaderTopics(node.id, parsed, headersNum);
-          // заменяем узел в дереве
           replaceChild(parentNode, node, fileNode);
           for (const c of cards) allCards.push(c);
         } else {
-          // Старое поведение: все карточки — в тему файла
           for (const { card } of parsed) {
             const { id, ...rest } = card;
             allCards.push({ id, topicId: node.id, ...rest });
@@ -392,12 +384,6 @@ function replaceChild(parent, oldChild, newChild) {
   const idx = parent.children.indexOf(oldChild);
   if (idx !== -1) {
     parent.children[idx] = newChild;
-  } else {
-    for (const c of parent.children) {
-      if (c.children && c.children.length) {
-        // ничего не делаем — поиск только по прямому родителю
-      }
-    }
   }
 }
 

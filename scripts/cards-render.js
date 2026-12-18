@@ -54,7 +54,6 @@ function clearAllMeta() {
 function formatAgo(ts) {
   const diffMs = Date.now() - ts;
 
-  // Дата в будущем (часы разошлись, тестовые данные и т.п.)
   if (diffMs < 0) return 'только что';
 
   const totalMinutes = Math.round(diffMs / (60 * 1000));
@@ -69,8 +68,6 @@ function formatAgo(ts) {
   return `${totalDays}d ago`;
 }
 
-// Календарные дни между датой и сегодняшней полуночью
-// 0 = сегодня, 1 = вчера, 2 = позавчера и т.д.
 function calendarDaysAgo(ts) {
   const then = new Date(ts);
   const now = new Date();
@@ -84,7 +81,6 @@ function calendarDaysAgo(ts) {
 // ОЗВУЧКА (Web Speech API)
 // ============================================================
 
-// Маппинг кодов языков из карточек (en, ru) в BCP 47 для speechSynthesis
 const SPEECH_LANG_MAP = {
   en: 'en-US',
   ru: 'ru-RU',
@@ -96,25 +92,20 @@ const SPEECH_LANG_MAP = {
   ja: 'ja-JP',
   ko: 'ko-KR',
   zh: 'zh-CN',
-  // при необходимости добавьте остальные
 };
 
 function toSpeechLang(code) {
   if (!code) return 'en-US';
   if (SPEECH_LANG_MAP[code]) return SPEECH_LANG_MAP[code];
-  // если код уже в формате xx-YY — оставляем как есть
   if (/^[a-z]{2}-[A-Z]{2}$/.test(code)) return code;
   return code;
 }
 
-// Подобрать голос под язык (если доступен)
 function pickVoice(langTag) {
   const voices = window.speechSynthesis.getVoices();
   if (!voices || voices.length === 0) return null;
-  // 1) точное совпадение
   let v = voices.find(v => v.lang === langTag);
   if (v) return v;
-  // 2) совпадение по базовому коду (en-US → en-*)
   const base = langTag.split('-')[0].toLowerCase();
   v = voices.find(v => v.lang.toLowerCase().startsWith(base));
   return v || null;
@@ -128,7 +119,6 @@ function speak(text, langCode, btn) {
     return;
   }
 
-  // Останавливаем предыдущее произношение
   window.speechSynthesis.cancel();
 
   const utterance = new SpeechSynthesisUtterance(text);
@@ -136,7 +126,6 @@ function speak(text, langCode, btn) {
   const voice = pickVoice(utterance.lang);
   if (voice) utterance.voice = voice;
 
-  // Подсветка кнопки на время произношения
   if (currentSpeakBtn) currentSpeakBtn.classList.remove('speaking');
   currentSpeakBtn = btn;
   if (btn) btn.classList.add('speaking');
@@ -153,7 +142,6 @@ function speak(text, langCode, btn) {
   window.speechSynthesis.speak(utterance);
 }
 
-// Голоса могут загружаться асинхронно — прогреем список заранее
 if (window.speechSynthesis) {
   window.speechSynthesis.getVoices();
   window.speechSynthesis.addEventListener('voiceschanged', () => {
@@ -166,26 +154,17 @@ if (window.speechSynthesis) {
 // GOOGLE TRANSLATE
 // ============================================================
 
-// Возвращает выделенный текст, если выделение находится внутри элемента el.
-// Иначе — пустую строку.
 function getSelectedTextWithin(el) {
   const sel = window.getSelection();
   if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return '';
   const range = sel.getRangeAt(0);
-  // Проверяем, что и начало, и конец выделения лежат внутри el
   if (!el.contains(range.startContainer) || !el.contains(range.endContainer)) return '';
   const text = sel.toString().trim();
   return text;
 }
 
-// Открывает новую вкладку Google Translate с заданным текстом и языком.
-// speechLang — код языка текста (source или target, в зависимости от стороны).
 function openInGoogleTranslate(text, langCode) {
   const from = (langCode || 'auto').toLowerCase();
-  // Google Translate принимает sl=auto|en|ru|..., а tl — целевой язык.
-  // Целевой язык в карточке — противоположный текущему:
-  // если озвучиваем/показываем source (en), переводим в target (ru),
-  // и наоборот.
   const allLangs = Object.keys(SPEECH_LANG_MAP);
   const fromCode = from.split('-')[0];
   const toCode = allLangs.find(c => c !== fromCode) || 'en';
@@ -200,18 +179,17 @@ function openInGoogleTranslate(text, langCode) {
 
 // ============================================================
 // ПРЕДНАСТРОЕННЫЕ ИНТЕРВАЛЫ
-// [from, to) — полуоткрытый интервал по d = calendarDaysAgo(ts)
 // ============================================================
 
 const INTERVALS = {
-  today:                { from: 0,  to: 1  },  // d === 0
-  yesterday:            { from: 1,  to: 2  },  // d === 1
-  day_before_yesterday: { from: 2,  to: 3  },  // d === 2
-  three_days_ago:       { from: 3,  to: 4  },  // d === 3
-  last_week:            { from: 7,  to: 14 },  // 7 <= d < 14
-  two_weeks_ago:        { from: 14, to: 30 },  // 14 <= d < 30
-  month_ago:            { from: 30, to: 60 },  // 30 <= d < 60
-  two_months_ago:       { from: 60, to: 120 }, // 60 <= d < 120
+  today:                { from: 0,  to: 1  },
+  yesterday:            { from: 1,  to: 2  },
+  day_before_yesterday: { from: 2,  to: 3  },
+  three_days_ago:       { from: 3,  to: 4  },
+  last_week:            { from: 7,  to: 14 },
+  two_weeks_ago:        { from: 14, to: 30 },
+  month_ago:            { from: 30, to: 60 },
+  two_months_ago:       { from: 60, to: 120 },
 };
 
 
@@ -220,12 +198,12 @@ const INTERVALS = {
 // ============================================================
 
 const state = {
-  cards: [],            // исходный массив карточек из json
-  displayMode: 'order', // 'order' | 'review-time' | 'unlearned' | 'days'
-  topicFilter: null,    // null | строка (префикс topicId из URL)
-  intervalKey: null,    // null | ключ из INTERVALS
-  filterDays: null,     // null | число (режим d >= N)
-  ui: new Map(),        // cardId -> { flipped, view }
+  cards: [],
+  displayMode: 'order',
+  topicFilter: null,
+  intervalKey: null,
+  filterDays: null,
+  ui: new Map(),
 };
 
 function getUi(cardId) {
@@ -256,14 +234,11 @@ function getLastReviewed(card) {
 function getVisibleCards() {
   let list = state.cards.slice();
 
-  // Базовый контекст: тема из URL
   if (state.topicFilter) {
     list = list.filter(card => matchesTopicFilter(card, state.topicFilter));
   }
 
-  // Режим «По давности»
   if (state.displayMode === 'days') {
-    // Подрежим 1: преднастроенный интервал
     if (state.intervalKey && INTERVALS[state.intervalKey]) {
       const { from, to } = INTERVALS[state.intervalKey];
       return list.filter(card => {
@@ -273,7 +248,6 @@ function getVisibleCards() {
         return d >= from && d < to;
       });
     }
-    // Подрежим 2: число дней — всё, что старше N дней назад (d >= N)
     if (state.filterDays !== null) {
       const n = state.filterDays;
       return list.filter(card => {
@@ -282,23 +256,19 @@ function getVisibleCards() {
         return calendarDaysAgo(ts) >= n;
       });
     }
-    // Ничего не выбрано — показываем все карточки темы
     return list;
   }
 
-  // «Не изученные»
   if (state.displayMode === 'unlearned') {
     return list.filter(card => getLastReviewed(card) === null);
   }
 
-  // «По времени повторения» — только изученные, сортировка по давности
   if (state.displayMode === 'review-time') {
     const studied = list.filter(card => getLastReviewed(card) !== null);
     studied.sort((a, b) => getLastReviewed(a) - getLastReviewed(b));
     return studied;
   }
 
-  // «По порядку» — все карточки темы в порядке json
   return list;
 }
 
@@ -337,16 +307,13 @@ function buildCardElement(card) {
   const el = fragment.querySelector('.card');
   el.dataset.cardId = card.id;
 
-  // Заголовок
   el.querySelector('.card-topic').textContent = card.topicId || '';
   const lastReviewEl = el.querySelector('.card-last-review');
   const ts = getLastReviewed(card);
   lastReviewEl.textContent = ts ? `Выучил: ${formatAgo(ts)}` : 'Выучил: —';
 
-  // Тело
   renderBody(el, card);
 
-  // Кнопки
   el.querySelector('.btn-flip').addEventListener('click', () => {
     const ui = getUi(card.id);
     ui.flipped = !ui.flipped;
@@ -375,7 +342,6 @@ function buildCardElement(card) {
     setMeta(card.id, { lastReviewed: Date.now() });
     const m = getMeta(card.id);
     lastReviewEl.textContent = `Выучил: ${formatAgo(m.lastReviewed)}`;
-    // Если активен режим, где важна дата повторения — перерисуем список
     if (state.displayMode !== 'order') {
       render();
     }
@@ -384,6 +350,14 @@ function buildCardElement(card) {
   updateViewButtons(el, card.id);
   updateInfoButtons(el, card);
   return fragment;
+}
+
+// Извлекает чистый текст из строки с HTML-тегами (для озвучки и перевода)
+function stripHtml(html) {
+  if (html == null) return '';
+  const div = document.createElement('div');
+  div.innerHTML = String(html);
+  return div.textContent || '';
 }
 
 function renderBody(el, card) {
@@ -400,7 +374,7 @@ function renderBody(el, card) {
     const ul = document.createElement('ul');
     for (const item of list) {
       const li = document.createElement('li');
-      li.textContent = item;
+      li.innerHTML = item;
       ul.appendChild(li);
     }
     body.appendChild(ul);
@@ -416,25 +390,21 @@ function renderBody(el, card) {
     const ul = document.createElement('ul');
     for (const item of list) {
       const li = document.createElement('li');
-      li.textContent = item;
+      li.innerHTML = item;
       ul.appendChild(li);
     }
     body.appendChild(ul);
     return;
   }
 
-  // Фразы
   const lang = card.lang || {};
   const source = lang.source;
   const target = lang.target;
 
-  // Начальная сторона = default (если default === target — показываем перевод,
-  // иначе оригинал). Переворот переключает на противоположную сторону.
   const initialSide = (lang.default === target) ? target : source;
   const oppositeSide = (initialSide === source) ? target : source;
   const shown = ui.flipped ? oppositeSide : initialSide;
 
-  // Язык для озвучки: по коду языка из lang (source/target)
   const speechLang = shown === source ? source : target;
 
   const phrases = card.phrases || [];
@@ -443,42 +413,41 @@ function renderBody(el, card) {
     return;
   }
 
-    for (const phrase of phrases) {
-        const row = document.createElement('div');
-        row.className = 'phrase-row';
+  for (const phrase of phrases) {
+    const row = document.createElement('div');
+    row.className = 'phrase-row';
 
-        const p = document.createElement('p');
-        p.className = 'phrase-text ' + (shown === source ? 'phrase-en' : 'phrase-ru');
-        p.textContent = phrase[shown] || phrase[source] || phrase[target] || '';
-        row.appendChild(p);
+    const html = phrase[shown] || phrase[source] || phrase[target] || '';
+    const p = document.createElement('p');
+    p.className = 'phrase-text ' + (shown === source ? 'phrase-en' : 'phrase-ru');
+    p.innerHTML = html;
+    row.appendChild(p);
 
-        const text = phrase[shown] || phrase[source] || phrase[target] || '';
-        if (text) {
-            const speakBtn = document.createElement('button');
-            speakBtn.type = 'button';
-            speakBtn.className = 'btn-speak';
-            speakBtn.title = 'Озвучить';
-            speakBtn.innerHTML = '<span class="material-icons">volume_up</span>';
-            speakBtn.addEventListener('click', () => speak(text, speechLang, speakBtn));
-            row.appendChild(speakBtn);
+    const text = stripHtml(html);
+    if (text) {
+      const speakBtn = document.createElement('button');
+      speakBtn.type = 'button';
+      speakBtn.className = 'btn-speak';
+      speakBtn.title = 'Озвучить';
+      speakBtn.innerHTML = '<span class="material-icons">volume_up</span>';
+      speakBtn.addEventListener('click', () => speak(text, speechLang, speakBtn));
+      row.appendChild(speakBtn);
 
-            const translateBtn = document.createElement('button');
-            translateBtn.type = 'button';
-            translateBtn.className = 'btn-translate';
-            translateBtn.title = 'Открыть в Google Translate';
-            translateBtn.innerHTML = '<span class="material-icons">translate</span>';
-            translateBtn.addEventListener('click', () => {
-                // Если пользователь выделил фрагмент внутри этой фразы —
-                // отправляем только его, иначе — всю фразу.
-                const selected = getSelectedTextWithin(p);
-                const textToTranslate = selected || text;
-                openInGoogleTranslate(textToTranslate, shown, shown === source ? target : source);
-            });
-            row.appendChild(translateBtn);
-        }
-
-        body.appendChild(row);
+      const translateBtn = document.createElement('button');
+      translateBtn.type = 'button';
+      translateBtn.className = 'btn-translate';
+      translateBtn.title = 'Открыть в Google Translate';
+      translateBtn.innerHTML = '<span class="material-icons">translate</span>';
+      translateBtn.addEventListener('click', () => {
+        const selected = getSelectedTextWithin(p);
+        const textToTranslate = selected || text;
+        openInGoogleTranslate(textToTranslate, shown);
+      });
+      row.appendChild(translateBtn);
     }
+
+    body.appendChild(row);
+  }
 }
 
 function updateViewButtons(el, cardId) {
@@ -565,7 +534,6 @@ displayModeEl.addEventListener('change', (e) => {
 
   if (mode === 'days') {
     filterSectionEl.hidden = false;
-    // При входе в режим — сброс подрежимов, показываем все карточки темы
     resetDaysSubmode();
   } else {
     filterSectionEl.hidden = true;
@@ -580,7 +548,6 @@ intervalSelectEl.addEventListener('change', (e) => {
     state.intervalKey = null;
   } else {
     state.intervalKey = key;
-    // Взаимоисключение: число сбрасывается
     state.filterDays = null;
     filterDaysInput.value = '';
   }
@@ -590,11 +557,9 @@ intervalSelectEl.addEventListener('change', (e) => {
 document.getElementById('btn-apply-filter').addEventListener('click', () => {
   const n = parseInt(filterDaysInput.value, 10);
   if (!Number.isFinite(n) || n < 1) {
-    // Некорректное число — сбрасываем числовой подрежим
     state.filterDays = null;
   } else {
     state.filterDays = n;
-    // Взаимоисключение: интервал сбрасывается
     state.intervalKey = null;
     intervalSelectEl.value = '';
   }
@@ -624,7 +589,6 @@ async function loadCards() {
     state.topicFilter = topicId;
   }
 
-  // Синхронизируем UI с дефолтным состоянием
   displayModeEl.value = state.displayMode;
   filterSectionEl.hidden = true;
 

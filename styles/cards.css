@@ -83,6 +83,24 @@ body {
     min-height: 24px;
 }
 
+
+/*   АКЦЕНТ ВНУТРИ КАРТОЧКИ (из <b> / <strong>) */
+
+
+.card-body b,
+.card-body strong {
+    font-weight: 400;
+    background: #e4f0e0;
+    border: 1px solid #a3c79a;
+    border-radius: 4px;
+    padding: 0 4px;
+    color: #2f5a26;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
+
+
+
 .card-body p { margin: 0 0 8px 0; }
 .card-body p:last-child { margin-bottom: 0; }
 .card-body .phrase-en { color: #1f241d; }
