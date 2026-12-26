@@ -44,7 +44,7 @@ title: "Программирование"
 - :id: 01a28827-1b07-7a83-8b5c-6d0a8c2e3f45, en-ru, en
 - :globe_with_meridians: The forkjoinpool also `comprises` a `predefined` number of working threads.
 - :ab: comprises - включает в себя / содержит
-- :ab: predefined - 
+- :ab: predefined - заранее определенный
 
 
 
@@ -62,7 +62,7 @@ title: "Программирование"
 - :globe_with_meridians: That's why `it's paramount to understand` how to configure and utilize existing thread `pods` effectively.
 - :ab: it's paramount to understand - крайне важно понимать
 - :ab: paramount - первостепенный
-- :ab: pods - 
+- :ab: pods - капсулы
 
 
 
@@ -96,7 +96,7 @@ title: "Программирование"
 - :id: 01a28827-8ec6-70e9-8b12-2d6a4c8e95ab, en-ru, en
 - :globe_with_meridians: `Meticulously` release `permits` within a finally block.
 - :ab: meticulously - тщательно / дотошно
-- :ab: permits - 
+- :ab: permits - разрешения
 
 
 
@@ -133,8 +133,9 @@ title: "Программирование"
 
 - :id: 01a28827-c20a-74cd-8f56-6b0e8a2c39ef, en-ru, en
 - :globe_with_meridians: Modern applications frequently `demand` the ability to handle multiple tasks simultaneously `while` aggregating their results efficiently.
-- :ab: demand - 
-- :ab: while - 
+- :ru: Современные приложения `требуют` возможность обрабатывать множество задач одновременно и `в то же время` эффективно собирать их результаты вместе.
+- :ab: demand - требуют
+- :ab: while - в то же время / при этом
 
 
 
@@ -142,7 +143,7 @@ title: "Программирование"
 
 - :id: 01a28827-d31b-75de-9a67-7c1f9b3d4a01, en-ru, en
 - :globe_with_meridians: Virtual threads can offer `dramatic improvements` in throughput.
-- :ab: dramatic improvements - 
+- :ab: dramatic improvements - разительные улучшения
 
 
 
@@ -150,7 +151,7 @@ title: "Программирование"
 
 - :id: 01a28827-e42c-76ef-8b78-8d2a0c4e5b12, en-ru, en
 - :globe_with_meridians: The practical `implications`.
-- :ab: implications - 
+- :ab: implications - последствия
 
 
 
@@ -158,7 +159,7 @@ title: "Программирование"
 
 - :id: 01a28827-f53d-77f0-9c89-9e3b1d5f6c23, en-ru, en
 - :globe_with_meridians: `Eventually`, OS resources will be constrained and thread management overhead becomes the bottleneck.
-- :ab: eventually -
+- :ab: eventually - в конечном итоге / в конце концов
 
 
 
@@ -166,7 +167,7 @@ title: "Программирование"
 
 - :id: 01a28828-064e-7801-8d9a-0f4c2e6a7d34, en-ru, en
 - :globe_with_meridians: This is an important `caveat`.
-- :ab: caveat - 
+- :ab: caveat - предостережение
 
 
 
@@ -174,8 +175,10 @@ title: "Программирование"
 
 - :id: 01a28828-175f-7912-9eab-1a5d3f7b8e45, en-ru, en
 - :globe_with_meridians: Modern CPUs use cache `coherence protocols` to ensure all cores see a `consistent view` of memory.
-- :ab: coherence - 
-- :ab: consistent - 
+- :ab: coherence - согласованность / слаженность / связность
+- :ab: coherence protocols - протоколы согласованности
+- :ab: consistent - согласованный
+- :ab: consistent view - согласованная картина
 
 
 
@@ -183,42 +186,46 @@ title: "Программирование"
 
 - :id: 01a28828-2860-7a23-8fbc-2b6e4a8c9f56, en-ru, en
 - :globe_with_meridians: Now `let's address` the `outstanding obstacles` of Executors package.
-- :ab: let's address - 
-- :ab: outstanding obstacles - 
+- :ab: let's address - давайте разберем
+- :ab: outstanding obstacles - оставшиеся нерешенными препятствия
+> - outstanding - разные значения в зависимости от контекста. Например "выдающийся". Но здесь именно "оставшиеся нерешенными", потому что речь о препятствиях.
 
 
 
 ---
 
 - :id: 01a28828-3971-7b34-9acd-3c7f5b9d0a67, en-ru, en
-- :globe_with_meridians: Threads will be created in `abundance`, leading to out of memory exceptions.
-- :ab: abundance - 
+- :globe_with_meridians: Threads will be created `in abundance`, leading to out of memory exceptions.
+- :ab: in abundance - в избытке
 
 
 
 ---
 
 - :id: 01a28828-4a82-7c45-8bde-4d8a6c0e1b78, en-ru, en
-- :globe_with_meridians: Threads provide `substantial` benefits in web-application scalability.
-- :ab: substantial - 
+- :globe_with_meridians: Threads provide `substantial` `benefits` in web-application scalability.
+- :ab: substantial - значительный / существенный
+- :ab: benefits - преимущества
 
 
 
 ---
 
 - :id: 01a28828-5b93-7d56-9cef-5e9b7d1f2c89, en-ru, en
-- :globe_with_meridians: This `line of reasoning` is a bit slippery.
-- :ab: line of reasoning - 
-- :ab: reasoning - 
+- :globe_with_meridians: This `line of reasoning` is `a bit slippery`.
+- :ab: reasoning - рассуждение
+- :ab: line of reasoning - ход рассуждений
+- :ab: a bit slippery - слегка ненадежный
 
 
 
 ---
 
 - :id: 01a28828-6ca4-7e67-8df0-6f0c8e2a3d9a, en-ru, en
-- :globe_with_meridians: This is `particularly` helpful when we have large numbers of simultaneous connections.
-- :ab: particularly - 
-- :ab: particularly helpful - 
+- :globe_with_meridians: This is `particularly` helpful when we have large numbers of `simultaneous` connections.
+- :ab: particularly - особенно
+- :ab: particularly helpful - особенно полезный
+- :ab: simultaneous - одновременный
 
 
 
@@ -226,7 +233,7 @@ title: "Программирование"
 
 - :id: 01a28828-7db5-7f78-9e01-7a1d9f3b4eab, en-ru, en
 - :globe_with_meridians: The start method `subsequently` calls the run method in a new thread of execution.
-- :ab: subsequently - 
+- :ab: subsequently - впоследствии / затем / после этого
 
 
 
@@ -234,7 +241,8 @@ title: "Программирование"
 
 - :id: 01a28828-8ec6-7089-8f12-8b2e0a4c5fbc, en-ru, en
 - :globe_with_meridians: This foundational API has remained unchanged for nearly three decades, demonstrating its `robust` design.
-- :ab: robust - 
+- :ab: robust - надежный / устойчивый к сбоям
+- :ab: robust - надежная архитектура
 
 
 
@@ -242,7 +250,7 @@ title: "Программирование"
 
 - :id: 01a28828-9fd7-719a-9a23-9c3f1b5d6a0c, en-ru, en
 - :globe_with_meridians: Lambda expressions made the Runnable implementation even more `concise`, since it's a functional interface.
-- :ab: concise - 
+- :ab: concise - краткий
 
 
 
@@ -250,9 +258,9 @@ title: "Программирование"
 
 - :id: 01a28828-a0e8-72ab-8b34-0d4a2c6e7b1d, en-ru, en
 - :globe_with_meridians: By `leveraging` multiple threads, these applications can perform multiple tasks `simultaneously`, `thereby` improving throughput and responsiveness.
-- :ab: leveraging - 
-- :ab: simultaneously - 
-- :ab: thereby - 
+- :ab: leveraging - задействовать
+- :ab: simultaneously - одновременно
+- :ab: thereby - тем самым / таким образом
 
 
 
@@ -260,7 +268,8 @@ title: "Программирование"
 
 - :id: 01a28828-b1f9-73bc-9c45-1e5b3d7f8c2e, en-ru, en
 - :globe_with_meridians: Easier to implement `consistent` error handling.
-- :ab: consistent - 
+- :ru: Проще реализовать согласованную обработку ошибок.
+- :ab: consistent - согласованный
 
 
 
@@ -268,7 +277,7 @@ title: "Программирование"
 
 - :id: 01a28828-c20a-74cd-8d56-2f6c4e8a9d3f, en-ru, en
 - :globe_with_meridians: May use multiple queues to reduce `contention`.
-- :ab: contention - 
+- :ab: contention - соперничество / конкуренция
 
 
 
@@ -276,8 +285,9 @@ title: "Программирование"
 
 - :id: 01a28828-d31b-75de-9e67-3a7d5f9b0e40, en-ru, en
 - :globe_with_meridians: Actions `taken by` the asynchronous computation happens before actions `following the` corresponding Future.get() in another thread.
-- :ab: taken by -
-- :ab: following the -
+- :ru: Действия, выполняемые асинхронным вычислением, происходят перед действиями, следующими за соответствующим вызовом Future.get() в другом потоке.
+- :ab: taken by - выполненные / предпринятые
+- :ab: following the - следующих за ("после")
 
 
 
@@ -285,5 +295,6 @@ title: "Программирование"
 
 - :id: 01a28828-e42c-76ef-8f78-4b8e6a0c1f51, en-ru, en
 - :globe_with_meridians: Cansellation of a future need not `abruptly` terminate its computation.
-- :ab: abruptly - 
+- :ab: abruptly - резко
+- :ab: abruptly teminate - резко прекращать
 

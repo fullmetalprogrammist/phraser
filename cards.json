@@ -282,7 +282,7 @@
       ],
       "dictionary": [
         "comprises - включает в себя / содержит",
-        "predefined -"
+        "predefined - заранее определенный"
       ],
       "commentary": []
     },
@@ -322,7 +322,7 @@
       "dictionary": [
         "it's paramount to understand - крайне важно понимать",
         "paramount - первостепенный",
-        "pods -"
+        "pods - капсулы"
       ],
       "commentary": []
     },
@@ -400,7 +400,7 @@
       ],
       "dictionary": [
         "meticulously - тщательно / дотошно",
-        "permits -"
+        "permits - разрешения"
       ],
       "commentary": []
     },
@@ -479,12 +479,12 @@
       "phrases": [
         {
           "en": "Modern applications frequently <b>demand</b> the ability to handle multiple tasks simultaneously <b>while</b> aggregating their results efficiently.",
-          "ru": ""
+          "ru": "Современные приложения <b>требуют</b> возможность обрабатывать множество задач одновременно и <b>в то же время</b> эффективно собирать их результаты вместе."
         }
       ],
       "dictionary": [
-        "demand -",
-        "while -"
+        "demand - требуют",
+        "while - в то же время / при этом"
       ],
       "commentary": []
     },
@@ -503,7 +503,7 @@
         }
       ],
       "dictionary": [
-        "dramatic improvements -"
+        "dramatic improvements - разительные улучшения"
       ],
       "commentary": []
     },
@@ -522,7 +522,7 @@
         }
       ],
       "dictionary": [
-        "implications -"
+        "implications - последствия"
       ],
       "commentary": []
     },
@@ -541,7 +541,7 @@
         }
       ],
       "dictionary": [
-        "eventually -"
+        "eventually - в конечном итоге / в конце концов"
       ],
       "commentary": []
     },
@@ -560,7 +560,7 @@
         }
       ],
       "dictionary": [
-        "caveat -"
+        "caveat - предостережение"
       ],
       "commentary": []
     },
@@ -579,8 +579,10 @@
         }
       ],
       "dictionary": [
-        "coherence -",
-        "consistent -"
+        "coherence - согласованность / слаженность / связность",
+        "coherence protocols - протоколы согласованности",
+        "consistent - согласованный",
+        "consistent view - согласованная картина"
       ],
       "commentary": []
     },
@@ -599,10 +601,12 @@
         }
       ],
       "dictionary": [
-        "let's address -",
-        "outstanding obstacles -"
+        "let's address - давайте разберем",
+        "outstanding obstacles - оставшиеся нерешенными препятствия"
       ],
-      "commentary": []
+      "commentary": [
+        "outstanding - разные значения в зависимости от контекста. Например \"выдающийся\". Но здесь именно \"оставшиеся нерешенными\", потому что речь о препятствиях."
+      ]
     },
     {
       "id": "01a28828-3971-7b34-9acd-3c7f5b9d0a67",
@@ -614,12 +618,12 @@
       },
       "phrases": [
         {
-          "en": "Threads will be created in <b>abundance</b>, leading to out of memory exceptions.",
+          "en": "Threads will be created <b>in abundance</b>, leading to out of memory exceptions.",
           "ru": ""
         }
       ],
       "dictionary": [
-        "abundance -"
+        "in abundance - в избытке"
       ],
       "commentary": []
     },
@@ -633,12 +637,13 @@
       },
       "phrases": [
         {
-          "en": "Threads provide <b>substantial</b> benefits in web-application scalability.",
+          "en": "Threads provide <b>substantial</b> <b>benefits</b> in web-application scalability.",
           "ru": ""
         }
       ],
       "dictionary": [
-        "substantial -"
+        "substantial - значительный / существенный",
+        "benefits - преимущества"
       ],
       "commentary": []
     },
@@ -652,13 +657,14 @@
       },
       "phrases": [
         {
-          "en": "This <b>line of reasoning</b> is a bit slippery.",
+          "en": "This <b>line of reasoning</b> is <b>a bit slippery</b>.",
           "ru": ""
         }
       ],
       "dictionary": [
-        "line of reasoning -",
-        "reasoning -"
+        "reasoning - рассуждение",
+        "line of reasoning - ход рассуждений",
+        "a bit slippery - слегка ненадежный"
       ],
       "commentary": []
     },
@@ -672,13 +678,14 @@
       },
       "phrases": [
         {
-          "en": "This is <b>particularly</b> helpful when we have large numbers of simultaneous connections.",
+          "en": "This is <b>particularly</b> helpful when we have large numbers of <b>simultaneous</b> connections.",
           "ru": ""
         }
       ],
       "dictionary": [
-        "particularly -",
-        "particularly helpful -"
+        "particularly - особенно",
+        "particularly helpful - особенно полезный",
+        "simultaneous - одновременный"
       ],
       "commentary": []
     },
@@ -697,7 +704,7 @@
         }
       ],
       "dictionary": [
-        "subsequently -"
+        "subsequently - впоследствии / затем / после этого"
       ],
       "commentary": []
     },
@@ -716,7 +723,8 @@
         }
       ],
       "dictionary": [
-        "robust -"
+        "robust - надежный / устойчивый к сбоям",
+        "robust - надежная архитектура"
       ],
       "commentary": []
     },
@@ -735,7 +743,7 @@
         }
       ],
       "dictionary": [
-        "concise -"
+        "concise - краткий"
       ],
       "commentary": []
     },
@@ -754,9 +762,9 @@
         }
       ],
       "dictionary": [
-        "leveraging -",
-        "simultaneously -",
-        "thereby -"
+        "leveraging - задействовать",
+        "simultaneously - одновременно",
+        "thereby - тем самым / таким образом"
       ],
       "commentary": []
     },
@@ -771,11 +779,11 @@
       "phrases": [
         {
           "en": "Easier to implement <b>consistent</b> error handling.",
-          "ru": ""
+          "ru": "Проще реализовать согласованную обработку ошибок."
         }
       ],
       "dictionary": [
-        "consistent -"
+        "consistent - согласованный"
       ],
       "commentary": []
     },
@@ -794,7 +802,7 @@
         }
       ],
       "dictionary": [
-        "contention -"
+        "contention - соперничество / конкуренция"
       ],
       "commentary": []
     },
@@ -809,12 +817,12 @@
       "phrases": [
         {
           "en": "Actions <b>taken by</b> the asynchronous computation happens before actions <b>following the</b> corresponding Future.get() in another thread.",
-          "ru": ""
+          "ru": "Действия, выполняемые асинхронным вычислением, происходят перед действиями, следующими за соответствующим вызовом Future.get() в другом потоке."
         }
       ],
       "dictionary": [
-        "taken by -",
-        "following the -"
+        "taken by - выполненные / предпринятые",
+        "following the - следующих за (\"после\")"
       ],
       "commentary": []
     },
@@ -833,7 +841,8 @@
         }
       ],
       "dictionary": [
-        "abruptly -"
+        "abruptly - резко",
+        "abruptly teminate - резко прекращать"
       ],
       "commentary": []
     }
