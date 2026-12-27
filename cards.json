@@ -151,20 +151,32 @@
       },
       "phrases": [
         {
-          "en": "- We used to be best friends.",
+          "en": "- We <b>used to be</b> best friends.",
           "ru": "- Раньше мы были лучшими друзьями."
         },
         {
-          "en": "- Yeah, until he turned into a backstabber.",
+          "en": "- Yeah, <b>until</b> he <b>turned into</b> a backstabber.",
           "ru": "- Да, пока он не превратился в предателя."
         },
         {
-          "en": "- Me a backstabber? You got a lot of nerve.",
+          "en": "- <b>Me</b> a backstabber? <b>You got a lot of nerve</b>.",
           "ru": "- Я предатель? Ну ты и наглец!"
         }
       ],
       "dictionary": [],
-      "commentary": []
+      "commentary": [
+        "until и while - как в программировании. while - это пока true, until - это пока false",
+        "\"пока ты со мной, ты в безопасноти\" - while you're with me, you're safe",
+        "\"ты в безопасноти, пока ты не со мной\" - you're safe until you're with me",
+        "\"со мной\" - это условие, \"ты в безопасности\" - действие. until - пока условие false, работает действие.",
+        "В данном случае можно было бы так же сказать \"before he turned into a backstabber\".",
+        "---",
+        "you got a lot of nerve - если более дословно \"у тебя хватает наглости\", то легче запомнить.",
+        "---",
+        "me как \"я\" в ситуациях вопроса.",
+        "\"Hey, you!\"",
+        "\"Who? Me?\""
+      ]
     },
     {
       "id": "01a27fa7e355",
@@ -180,12 +192,44 @@
           "ru": "- Ты только скажи мне, где подписать, приятель!"
         },
         {
-          "en": "- Right on my ass after you kiss it!",
+          "en": "- Right <b>on my ass</b> after you kiss it!",
           "ru": "- Прямо у меня на жопе, после того как поцелуешь ее!"
         }
       ],
       "dictionary": [],
       "commentary": []
+    },
+    {
+      "id": "01a2b6992517",
+      "topicId": "content/movies/dumb and dumber.md",
+      "lang": {
+        "source": "en",
+        "target": "ru",
+        "default": "ru"
+      },
+      "phrases": [
+        {
+          "en": "So <b>where are you headed</b>?",
+          "ru": ""
+        },
+        {
+          "en": "We just received a report that they were seen <b>headed west</b> on l- towards Colorado.",
+          "ru": ""
+        },
+        {
+          "en": "You know, <b>I'm heading up to Aspen</b> myself.",
+          "ru": ""
+        },
+        {
+          "en": "A <b>motorist</b> saw a pooch about 30 miles back <b>headed this way</b>.",
+          "ru": ""
+        }
+      ],
+      "dictionary": [],
+      "commentary": [
+        "<b>headed</b> - \"направляться\", а не просто \"ехать\".",
+        "--"
+      ]
     },
     {
       "id": "01a27fa9-2309-7c3e-8a1b-2f6d4e8c9a01",

@@ -202,7 +202,7 @@ function parseBlock(block) {
     }
 
     if (inQuote && /^\s*[-*]\s+/.test(rawLine)) {
-      quoteLines.push(rawLine.trim());
+      quoteLines.push(inlineToHtml(rawLine.trim()));
       continue;
     }
   }
@@ -240,9 +240,9 @@ function parseBlock(block) {
   for (const ql of quoteLines) {
     const liMatch = ql.match(/^[-*]\s+(.*)$/);
     if (liMatch) {
-      commentary.push(inlineToHtml(liMatch[1].trim()));
+      commentary.push(liMatch[1].trim());
     } else if (ql) {
-      commentary.push(inlineToHtml(ql));
+      commentary.push(ql);
     }
   }
 

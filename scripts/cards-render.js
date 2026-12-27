@@ -400,7 +400,7 @@ function renderBody(el, card) {
     const ul = document.createElement('ul');
     for (const item of list) {
       const li = document.createElement('li');
-      li.innerHTML = item;
+      li.innerHTML = String(item).replace(/`([^`]+)`/g, '<b>$1</b>');
       ul.appendChild(li);
     }
     body.appendChild(ul);
@@ -416,7 +416,7 @@ function renderBody(el, card) {
     const ul = document.createElement('ul');
     for (const item of list) {
       const li = document.createElement('li');
-      li.innerHTML = item;
+      li.innerHTML = String(item).replace(/`([^`]+)`/g, '<b>$1</b>');
       ul.appendChild(li);
     }
     body.appendChild(ul);
