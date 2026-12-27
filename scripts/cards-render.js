@@ -204,6 +204,7 @@ const state = {
   intervalKey: null,
   filterDays: null,
   ui: new Map(),
+  currentIndex: 0,
 };
 
 function getUi(cardId) {
@@ -281,9 +282,15 @@ const template = document.getElementById('card-template');
 const container = document.getElementById('cards-container');
 const counterEl = document.getElementById('card-counter');
 
+let cardsEls = [];         // .card-slot элементы в порядке отображения
+let isAnimating = false;   // защита от двойного переключения
+
 function render() {
   const visible = getVisibleCards();
+  const prevId = getCurrentCardId();
+
   container.innerHTML = '';
+  cardsEls = [];
 
   if (visible.length === 0) {
     const empty = document.createElement('div');
@@ -291,15 +298,34 @@ function render() {
     empty.textContent = 'Нет карточек для отображения';
     container.appendChild(empty);
     updateCounter(0, 0);
+    state.currentIndex = 0;
     return;
   }
 
   for (const card of visible) {
-    container.appendChild(buildCardElement(card));
+    const slot = document.createElement('div');
+    slot.className = 'card-slot';
+    slot.appendChild(buildCardElement(card));
+    container.appendChild(slot);
+    cardsEls.push(slot);
   }
 
-  updateCounter(0, visible.length);
-  updateCurrentCounter();
+  // Восстановление позиции: по id, если карточка ещё есть, иначе в начало
+  let idx = 0;
+  if (prevId) {
+    const found = visible.findIndex(c => c.id === prevId);
+    if (found !== -1) idx = found;
+  }
+  state.currentIndex = idx;
+  scrollToIndex(idx, false);
+  updateCounter(idx + 1, cardsEls.length);
+}
+
+function getCurrentCardId() {
+  const cardEl = cardsEls[state.currentIndex];
+  if (!cardEl) return null;
+  const inner = cardEl.querySelector('.card');
+  return inner ? inner.dataset.cardId : null;
 }
 
 function buildCardElement(card) {
@@ -498,43 +524,119 @@ function updateInfoButtons(el, card) {
 
 
 // ============================================================
+// СЛАЙДЕР: ПЕРЕЛИСТЫВАНИЕ
+// ============================================================
+
+function scrollToIndex(index, smooth) {
+  const slot = cardsEls[index];
+  if (!slot) return;
+  const top = slot.getBoundingClientRect().top
+            - container.getBoundingClientRect().top
+            + container.scrollTop;
+  container.scrollTo({
+    top,
+    behavior: smooth ? 'smooth' : 'auto',
+  });
+}
+
+function goToIndex(index, smooth = true) {
+  if (cardsEls.length === 0) return;
+  const clamped = Math.max(0, Math.min(cardsEls.length - 1, index));
+  if (clamped === state.currentIndex && smooth) return;
+  state.currentIndex = clamped;
+  scrollToIndex(clamped, smooth);
+  updateCounter(clamped + 1, cardsEls.length);
+}
+
+function goBy(delta) {
+  if (isAnimating) return;
+  goToIndex(state.currentIndex + delta);
+  isAnimating = true;
+  setTimeout(() => { isAnimating = false; }, 450);
+}
+
+// Колесо мыши / тачпад: перелистываем, если внутренний скролл card-body не поглощает
+let wheelAccum = 0;
+let wheelTimer = null;
+
+container.addEventListener('wheel', (e) => {
+  const body = e.target.closest && e.target.closest('.card-body');
+  if (body) {
+    const atTop = body.scrollTop <= 0;
+    const atBottom = body.scrollTop + body.clientHeight >= body.scrollHeight - 1;
+    if ((e.deltaY < 0 && !atTop) || (e.deltaY > 0 && !atBottom)) {
+      return; // пусть скроллится содержимое карточки
+    }
+  }
+
+  e.preventDefault();
+
+  wheelAccum += e.deltaY;
+  clearTimeout(wheelTimer);
+  wheelTimer = setTimeout(() => { wheelAccum = 0; }, 200);
+
+  if (Math.abs(wheelAccum) < 40) return;
+  if (isAnimating) return;
+
+  const dir = wheelAccum > 0 ? 1 : -1;
+  wheelAccum = 0;
+  goBy(dir);
+}, { passive: false });
+
+// Свайпы на тач-устройствах: scroll-snap уже даёт по одной карточке,
+// но синхронизируем индекс по окончании скролла
+let scrollSyncTimer = null;
+
+container.addEventListener('scroll', () => {
+  clearTimeout(scrollSyncTimer);
+  scrollSyncTimer = setTimeout(() => {
+    if (cardsEls.length === 0) return;
+    // определяем ближайший слот к текущему scrollTop
+    let best = 0;
+    let bestDist = Infinity;
+    for (let i = 0; i < cardsEls.length; i++) {
+      const slotTop = cardsEls[i].getBoundingClientRect().top
+                    - container.getBoundingClientRect().top
+                    + container.scrollTop;
+      const dist = Math.abs(slotTop - container.scrollTop);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = i;
+      }
+    }
+    if (best !== state.currentIndex) {
+      state.currentIndex = best;
+      updateCounter(best + 1, cardsEls.length);
+    }
+  }, 120);
+}, { passive: true });
+
+// Клавиатура
+window.addEventListener('keydown', (e) => {
+  if (e.target && e.target.matches && e.target.matches('input, select, textarea')) return;
+  if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+    e.preventDefault();
+    goBy(1);
+  } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+    e.preventDefault();
+    goBy(-1);
+  } else if (e.key === 'Home') {
+    e.preventDefault();
+    goToIndex(0);
+  } else if (e.key === 'End') {
+    e.preventDefault();
+    goToIndex(cardsEls.length - 1);
+  }
+});
+
+
+// ============================================================
 // СЧЁТЧИК "СЕЙЧАС / ВСЕГО"
 // ============================================================
 
 function updateCounter(current, total) {
   counterEl.textContent = `${current} / ${total}`;
 }
-
-function updateCurrentCounter() {
-  const cards = container.querySelectorAll('.card');
-  if (cards.length === 0) {
-    updateCounter(0, 0);
-    return;
-  }
-  const top = window.scrollY + 1;
-  let currentIndex = 0;
-  for (let i = 0; i < cards.length; i++) {
-    const rect = cards[i].getBoundingClientRect();
-    const absoluteTop = rect.top + window.scrollY;
-    if (absoluteTop <= top) {
-      currentIndex = i;
-    } else {
-      break;
-    }
-  }
-  updateCounter(currentIndex + 1, cards.length);
-}
-
-let scrollTick = false;
-window.addEventListener('scroll', () => {
-  if (!scrollTick) {
-    scrollTick = true;
-    requestAnimationFrame(() => {
-      updateCurrentCounter();
-      scrollTick = false;
-    });
-  }
-}, { passive: true });
 
 
 // ============================================================
