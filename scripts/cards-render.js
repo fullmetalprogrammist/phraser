@@ -456,7 +456,11 @@ function renderBody(el, card) {
       speakBtn.className = 'btn-speak';
       speakBtn.title = 'Озвучить';
       speakBtn.innerHTML = '<span class="material-icons">volume_up</span>';
-      speakBtn.addEventListener('click', () => speak(text, speechLang, speakBtn));
+      speakBtn.addEventListener('click', () => {
+        const selected = getSelectedTextWithin(p);
+        const textToSpeak = selected || text;
+        speak(textToSpeak, speechLang, speakBtn);
+      });
       row.appendChild(speakBtn);
 
       const translateBtn = document.createElement('button');
@@ -591,7 +595,6 @@ container.addEventListener('scroll', () => {
   clearTimeout(scrollSyncTimer);
   scrollSyncTimer = setTimeout(() => {
     if (cardsEls.length === 0) return;
-    // определяем ближайший слот к текущему scrollTop
     let best = 0;
     let bestDist = Infinity;
     for (let i = 0; i < cardsEls.length; i++) {
