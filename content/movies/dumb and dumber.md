@@ -46,14 +46,22 @@ title: "Dumb and dumber"
 
 
 - :id: 01a2b6992517, en-ru, ru
-- :globe_with_meridians: So `where are you headed`?
-- :globe_with_meridians: We just received a report that they were seen `headed west` on l- towards Colorado.
-- :globe_with_meridians: You know, `I'm heading up to Aspen` myself.
-- :globe_with_meridians: A `motorist` saw a pooch about 30 miles back `headed this way`.
+- :globe_with_meridians: - So `where are you headed`?
+- :globe_with_meridians: - We `just received` a report that they `were seen` `headed west` on l- towards Colorado.
+- :globe_with_meridians: - You know, `I'm heading up to Aspen` myself.
+- :globe_with_meridians: - A `motorist` saw a pooch about 30 miles back `headed this way`.
+- :ab: `motorist` - автомобилист. Driver - это водитель. Motorist звучит формальнее, для новостей, рапорта, отчета.
 > - `headed` - "направляться", а не просто "ехать".
 > - `headed` и `heading` взаимозаменяемы. "Where are you heading?" или "I'm headed" тоже будет правильно. `headed` больше разговорно типично для США.
 > - up - не обязательно, просто тоже для естественности в случае когда едешь "в горы", "с юга на север" и т.д. Уточнители направления. Можно без них, чтобы не обосраться. Но в данном конкретном случае Аспен в горах, поэтому нормально. Про down лучше в других примерах.
-> - `motorist` - автомобилист. Driver - это водитель. Motorist это звучит формальнее, для новостей, рапорта, отчета.
+>
+> ---
+>
+> - we `just received` - "мы только что получили". have здесь не обязательно, we have just received тоже можно, но избыточно.
+>
+> ---
+>
+> - they `were seen` - их видели, "они были замечены". had been seen тут не нужно, потому что нет второго момента времени, перед которым их видели. Т.е. их видели просто в прошлом, без уточнений.
 
 
 
