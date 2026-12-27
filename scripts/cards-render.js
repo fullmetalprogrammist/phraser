@@ -439,8 +439,6 @@ function renderBody(el, card) {
   const oppositeSide = (initialSide === source) ? target : source;
   const shown = ui.flipped ? oppositeSide : initialSide;
 
-  const speechLang = shown === source ? source : target;
-
   const phrases = card.phrases || [];
   if (phrases.length === 0) {
     body.innerHTML = '<p class="phrase-ru">Нет фраз</p>';
@@ -452,8 +450,14 @@ function renderBody(el, card) {
     row.className = 'phrase-row';
 
     const html = phrase[shown] || phrase[source] || phrase[target] || '';
+
+    let textLang;
+    if (phrase[shown]) textLang = shown;
+    else if (phrase[source]) textLang = source;
+    else textLang = target;
+
     const p = document.createElement('p');
-    p.className = 'phrase-text ' + (shown === source ? 'phrase-en' : 'phrase-ru');
+    p.className = 'phrase-text ' + (textLang === source ? 'phrase-en' : 'phrase-ru');
     p.innerHTML = html;
     row.appendChild(p);
 
@@ -467,7 +471,7 @@ function renderBody(el, card) {
       speakBtn.addEventListener('click', () => {
         const selected = getSelectedTextWithin(p);
         const textToSpeak = selected || text;
-        speak(textToSpeak, speechLang, speakBtn);
+        speak(textToSpeak, textLang, speakBtn);
       });
       row.appendChild(speakBtn);
 
@@ -479,7 +483,7 @@ function renderBody(el, card) {
       translateBtn.addEventListener('click', () => {
         const selected = getSelectedTextWithin(p);
         const textToTranslate = selected || text;
-        openInGoogleTranslate(textToTranslate, shown);
+        openInGoogleTranslate(textToTranslate, textLang);
       });
       row.appendChild(translateBtn);
     }
