@@ -319,7 +319,7 @@ function buildCardElement(card) {
     ui.flipped = !ui.flipped;
     ui.view = 'phrases';
     renderBody(el, card);
-    updateViewButtons(el, card.id);
+    updateViewButtons(el, card);
   });
 
   el.querySelector('.btn-dictionary').addEventListener('click', () => {
@@ -327,7 +327,7 @@ function buildCardElement(card) {
     const ui = getUi(card.id);
     ui.view = ui.view === 'dictionary' ? 'phrases' : 'dictionary';
     renderBody(el, card);
-    updateViewButtons(el, card.id);
+    updateViewButtons(el, card);
   });
 
   el.querySelector('.btn-commentary').addEventListener('click', () => {
@@ -335,7 +335,7 @@ function buildCardElement(card) {
     const ui = getUi(card.id);
     ui.view = ui.view === 'commentary' ? 'phrases' : 'commentary';
     renderBody(el, card);
-    updateViewButtons(el, card.id);
+    updateViewButtons(el, card);
   });
 
   el.querySelector('.btn-learned').addEventListener('click', () => {
@@ -347,7 +347,7 @@ function buildCardElement(card) {
     }
   });
 
-  updateViewButtons(el, card.id);
+  updateViewButtons(el, card);
   updateInfoButtons(el, card);
   return fragment;
 }
@@ -450,25 +450,50 @@ function renderBody(el, card) {
   }
 }
 
-function updateViewButtons(el, cardId) {
-  const ui = getUi(cardId);
+function updateViewButtons(el, card) {
+  const ui = getUi(card.id);
+  const lang = card.lang || {};
+  const source = lang.source;
+  const target = lang.target;
+
+  const flipBtn = el.querySelector('.btn-flip');
+  if (source && target) {
+    const initialSide = (lang.default === target) ? target : source;
+    const oppositeSide = (initialSide === source) ? target : source;
+    const nextSide = ui.flipped ? initialSide : oppositeSide;
+    flipBtn.textContent = String(nextSide).toUpperCase();
+  }
+
+  flipBtn.classList.toggle('active', ui.flipped && ui.view === 'phrases');
   el.querySelector('.btn-dictionary').classList.toggle('active', ui.view === 'dictionary');
   el.querySelector('.btn-commentary').classList.toggle('active', ui.view === 'commentary');
-  el.querySelector('.btn-flip').classList.toggle('active', ui.flipped && ui.view === 'phrases');
+}
+
+function hasPairedPhrase(card) {
+  const lang = card.lang || {};
+  const source = lang.source;
+  const target = lang.target;
+  if (!source || !target) return false;
+  const phrases = card.phrases || [];
+  return phrases.some(p => {
+    const s = stripHtml(p[source] || '').trim();
+    const t = stripHtml(p[target] || '').trim();
+    return s.length > 0 && t.length > 0;
+  });
 }
 
 function updateInfoButtons(el, card) {
+  const flipBtn = el.querySelector('.btn-flip');
   const dictBtn = el.querySelector('.btn-dictionary');
   const commBtn = el.querySelector('.btn-commentary');
 
+  const hasFlip = hasPairedPhrase(card);
   const hasDict = Array.isArray(card.dictionary) && card.dictionary.length > 0;
   const hasComm = Array.isArray(card.commentary) && card.commentary.length > 0;
 
-  dictBtn.disabled = !hasDict;
-  commBtn.disabled = !hasComm;
-
-  dictBtn.classList.toggle('has-info', hasDict);
-  commBtn.classList.toggle('has-info', hasComm);
+  flipBtn.hidden = !hasFlip;
+  dictBtn.hidden = !hasDict;
+  commBtn.hidden = !hasComm;
 }
 
 

@@ -240,14 +240,16 @@ body {
     box-shadow: none;
 }
 
-.btn-icon.has-info:not(.active) {
-    background: #f8e2d4;
-    border-color: #d48765;
-    color: #7a3418;
+.btn-icon[hidden] {
+    display: none !important;
 }
-.btn-icon.has-info:not(.active):hover {
-    background: #f6d9c9;
-    border-color: #c96a44;
+
+/* Кнопка переворота — текст (код языка) вместо иконки */
+.btn-flip {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    min-width: 40px;
 }
 
 
@@ -419,6 +421,12 @@ body {
 
     .btn-icon .material-icons {
         font-size: 22px;
+    }
+
+    .btn-flip {
+        font-size: 12px;
+        min-width: 36px;
+        padding: 6px 8px;
     }
 
     /* ---------- Нижнее меню: перенос на строки, без прокрутки ---------- */
