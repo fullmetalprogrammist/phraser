@@ -119,6 +119,13 @@ html, body {
 }
 
 
+.card-body hr {
+    border: none;
+    border-top: 2px solid #cdc7b0;
+    margin: 20px 0;
+}
+
+
 /*   АКЦЕНТ ВНУТРИ КАРТОЧКИ (из <b> / <strong>) */
 
 .card-body b,

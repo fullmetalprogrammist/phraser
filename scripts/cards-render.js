@@ -399,6 +399,10 @@ function renderBody(el, card) {
     }
     const ul = document.createElement('ul');
     for (const item of list) {
+      if (item === '---') {
+        ul.appendChild(document.createElement('hr'));
+        continue;
+      }
       const li = document.createElement('li');
       li.innerHTML = String(item).replace(/`([^`]+)`/g, '<b>$1</b>');
       ul.appendChild(li);
@@ -415,6 +419,10 @@ function renderBody(el, card) {
     }
     const ul = document.createElement('ul');
     for (const item of list) {
+      if (item === '---') {
+        ul.appendChild(document.createElement('hr'));
+        continue;
+      }
       const li = document.createElement('li');
       li.innerHTML = String(item).replace(/`([^`]+)`/g, '<b>$1</b>');
       ul.appendChild(li);
