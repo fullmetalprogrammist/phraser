@@ -164,7 +164,31 @@ function getSelectedTextWithin(el) {
   return text;
 }
 
+function copyToClipboard(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+  }
+  return Promise.resolve(fallbackCopy(text));
+}
+
+function fallbackCopy(text) {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+  } catch (_) { /* ignore */ }
+}
+
 function openInGoogleTranslate(text, langCode) {
+  copyToClipboard(text);
+
   const from = (langCode || 'auto').toLowerCase();
   const allLangs = Object.keys(SPEECH_LANG_MAP);
   const fromCode = from.split('-')[0];
