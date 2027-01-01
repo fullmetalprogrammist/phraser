@@ -800,7 +800,7 @@ document.getElementById('btn-apply-filter').addEventListener('click', () => {
 reverseLangBtn.addEventListener('click', () => {
   state.reverseLang = !state.reverseLang;
   reverseLangBtn.classList.toggle('active', state.reverseLang);
-  render(true);
+  render();
 });
 
 document.getElementById('btn-home').addEventListener('click', () => {
