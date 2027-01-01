@@ -83,6 +83,19 @@
                 </button>
             </div>
 
+            <!-- Фильтр по тегам: кнопка + выпадающий список чекбоксов -->
+            <div class="bottom-menu-section" id="tags-section">
+                <button id="btn-tags" class="btn-icon" title="Фильтр по тегам">
+                    <span class="material-icons">label</span>
+                    <span id="tags-count"></span>
+                </button>
+                <div id="tags-dropdown" class="tags-dropdown" hidden>
+                    <div class="tags-dropdown-item tags-reset" id="tags-reset">Сбросить все</div>
+                    <hr class="tags-dropdown-sep">
+                    <div id="tags-list"></div>
+                </div>
+            </div>
+
             <div class="bottom-menu-section">
                 <button id="btn-reverse-lang" class="btn-icon" title="Показывать противоположный язык">
                     <span class="material-icons">swap_horiz</span>

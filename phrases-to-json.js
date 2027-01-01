@@ -159,6 +159,7 @@ function parseBlock(block) {
   let idLine = null;
   const abLines = [];
   const quoteLines = [];
+  const tagLines = [];
   let inQuote = false;
 
   const phraseTokens = [];
@@ -170,6 +171,13 @@ function parseBlock(block) {
     const idMatch = line.match(/^[-*]\s*:id:\s*(.+)$/);
     if (idMatch && !idLine) {
       idLine = idMatch[1].trim();
+      continue;
+    }
+
+    const bookmarkMatch = line.match(/^[-*]\s*:bookmark:\s*(.*)$/);
+    if (bookmarkMatch) {
+      tagLines.push(bookmarkMatch[1].trim());
+      inQuote = false;
       continue;
     }
 
@@ -246,6 +254,14 @@ function parseBlock(block) {
     }
   }
 
+  const tags = [];
+  for (const tl of tagLines) {
+    for (const part of tl.split(',')) {
+      const val = part.trim();
+      if (val) tags.push(val);
+    }
+  }
+
   return {
     id: cardId,
     lang: {
@@ -253,6 +269,7 @@ function parseBlock(block) {
       target: targetLang,
       default: defaultLang || sourceLang,
     },
+    tags,
     phrases,
     dictionary: abLines,
     commentary,

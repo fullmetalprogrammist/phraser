@@ -359,6 +359,58 @@ html, body {
 
 
 /* ============================================================
+   ФИЛЬТР ПО ТЕГАМ (кнопка + выпадающий список чекбоксов)
+   ============================================================ */
+
+#tags-section { position: relative; }
+
+.tags-dropdown {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 0;
+    min-width: 200px;
+    max-height: 300px;
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    padding: 6px 0;
+    z-index: 200;
+}
+
+.tags-dropdown[hidden] { display: none !important; }
+
+.tags-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    font-size: 14px;
+    color: #111827;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.tags-dropdown-item:hover { background: #f3f4f6; }
+
+.tags-dropdown-item input[type="checkbox"] { cursor: pointer; }
+
+.tags-reset { color: #6b7280; }
+
+.tags-dropdown-sep {
+    border: none;
+    border-top: 1px solid #e5e7eb;
+    margin: 4px 0;
+}
+
+#tags-count {
+    font-size: 12px;
+    margin-left: 2px;
+}
+
+
+/* ============================================================
    ПУСТОЕ СОСТОЯНИЕ
    ============================================================ */
 
@@ -512,5 +564,11 @@ html, body {
 
     .bottom-menu .btn-icon .material-icons {
         font-size: 20px;
+    }
+
+    /* На мобилке выпадашка тегов не должна вылезать за экран */
+    .tags-dropdown {
+        min-width: 160px;
+        max-height: 240px;
     }
 }

@@ -150,6 +150,13 @@ function speak(text, langCode, btn) {
   window.speechSynthesis.speak(utterance);
 }
 
+if (window.speechSynthesis) {
+  window.speechSynthesis.getVoices();
+  window.speechSynthesis.addEventListener('voiceschanged', () => {
+    window.speechSynthesis.getVoices();
+  });
+}
+
 
 // ============================================================
 // GOOGLE TRANSLATE
@@ -230,6 +237,7 @@ const state = {
   filterDays: null,
   reviewTimeOrder: 'fresh',
   reverseLang: false,
+  selectedTags: new Set(),   // выбранные теги для фильтра
   ui: new Map(),
   currentIndex: 0,
 };
@@ -282,6 +290,14 @@ function getVisibleCards() {
 
   if (state.topicFilter) {
     list = list.filter(card => matchesTopicFilter(card, state.topicFilter));
+  }
+
+  // Фильтр по тегам — дополнительный, не сбивает остальные
+  if (state.selectedTags.size > 0) {
+    list = list.filter(card => {
+      const tags = Array.isArray(card.tags) ? card.tags : [];
+      return tags.some(t => state.selectedTags.has(t));
+    });
   }
 
   if (state.displayMode === 'days') {
@@ -816,6 +832,84 @@ document.getElementById('btn-clear-meta').addEventListener('click', () => {
 
 
 // ============================================================
+// ФИЛЬТР ПО ТЕГАМ
+// ============================================================
+
+const tagsBtn = document.getElementById('btn-tags');
+const tagsDropdown = document.getElementById('tags-dropdown');
+const tagsList = document.getElementById('tags-list');
+const tagsReset = document.getElementById('tags-reset');
+const tagsCount = document.getElementById('tags-count');
+
+// Собирает все уникальные теги из всех карточек
+function getAllTags() {
+  const set = new Set();
+  for (const card of state.cards) {
+    if (Array.isArray(card.tags)) {
+      for (const t of card.tags) set.add(t);
+    }
+  }
+  return Array.from(set).sort((a, b) => a.localeCompare(b, 'ru'));
+}
+
+// Рисует список чекбоксов в выпадашке
+function renderTagsList() {
+  tagsList.innerHTML = '';
+  const all = getAllTags();
+  for (const tag of all) {
+    const item = document.createElement('label');
+    item.className = 'tags-dropdown-item';
+
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = state.selectedTags.has(tag);
+    cb.addEventListener('change', () => {
+      if (cb.checked) state.selectedTags.add(tag);
+      else state.selectedTags.delete(tag);
+      updateTagsCount();
+      render(true);
+    });
+
+    const span = document.createElement('span');
+    span.textContent = tag;
+
+    item.appendChild(cb);
+    item.appendChild(span);
+    tagsList.appendChild(item);
+  }
+}
+
+// Показывает количество выбранных тегов на кнопке
+function updateTagsCount() {
+  tagsCount.textContent = state.selectedTags.size > 0
+    ? `(${state.selectedTags.size})`
+    : '';
+}
+
+tagsBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  tagsDropdown.hidden = !tagsDropdown.hidden;
+  if (!tagsDropdown.hidden) renderTagsList();
+});
+
+tagsReset.addEventListener('click', () => {
+  state.selectedTags.clear();
+  updateTagsCount();
+  renderTagsList();
+  render(true);
+});
+
+// Закрытие выпадашки по клику вне её
+document.addEventListener('click', (e) => {
+  if (!tagsDropdown.hidden &&
+      !tagsDropdown.contains(e.target) &&
+      !tagsBtn.contains(e.target)) {
+    tagsDropdown.hidden = true;
+  }
+});
+
+
+// ============================================================
 // ЗАГРУЗКА ДАННЫХ
 // ============================================================
 
@@ -831,6 +925,7 @@ async function loadCards() {
   reviewTimeSectionEl.hidden = true;
   reviewTimeOrderEl.value = state.reviewTimeOrder;
   reverseLangBtn.classList.toggle('active', state.reverseLang);
+  updateTagsCount();
 
   try {
     const res = await fetch(CARDS_URL);

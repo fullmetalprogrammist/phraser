@@ -46,6 +46,7 @@ title: "Dumb and dumber"
 
 
 - :id: 01a2b6992517, en-ru, ru
+- :bookmark: подборка, движение
 - :globe_with_meridians: So `where are you headed`?
 - :globe_with_meridians: We `just received` a report that they `were seen` `headed west` on l- towards Colorado.
 - :globe_with_meridians: You know, `I'm heading up to Aspen` myself.
@@ -66,6 +67,8 @@ title: "Dumb and dumber"
 
 
 ---
+
+
 
 
 
