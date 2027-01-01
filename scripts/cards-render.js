@@ -203,6 +203,7 @@ const state = {
   topicFilter: null,
   intervalKey: null,
   filterDays: null,
+  reviewTimeOrder: 'fresh',
   ui: new Map(),
   currentIndex: 0,
 };
@@ -242,35 +243,59 @@ function getVisibleCards() {
   if (state.displayMode === 'days') {
     if (state.intervalKey && INTERVALS[state.intervalKey]) {
       const { from, to } = INTERVALS[state.intervalKey];
-      return list.filter(card => {
+      list = list.filter(card => {
         const ts = getLastReviewed(card);
         if (!ts) return false;
         const d = calendarDaysAgo(ts);
         return d >= from && d < to;
       });
-    }
-    if (state.filterDays !== null) {
+    } else if (state.filterDays !== null) {
       const n = state.filterDays;
-      return list.filter(card => {
+      list = list.filter(card => {
         const ts = getLastReviewed(card);
         if (!ts) return false;
         return calendarDaysAgo(ts) >= n;
       });
     }
+    list.sort(byNewestFirst);
     return list;
   }
 
   if (state.displayMode === 'unlearned') {
-    return list.filter(card => getLastReviewed(card) === null);
+    list = list.filter(card => getLastReviewed(card) === null);
+    list.sort(byNewestFirst);
+    return list;
   }
 
   if (state.displayMode === 'review-time') {
     const studied = list.filter(card => getLastReviewed(card) !== null);
-    studied.sort((a, b) => getLastReviewed(a) - getLastReviewed(b));
+    if (state.reviewTimeOrder === 'old') {
+      studied.sort(byOldestFirst);
+    } else {
+      studied.sort(byNewestFirst);
+    }
     return studied;
   }
 
   return list;
+}
+
+function byNewestFirst(a, b) {
+  const ta = getLastReviewed(a);
+  const tb = getLastReviewed(b);
+  if (ta === null && tb === null) return 0;
+  if (ta === null) return 1;
+  if (tb === null) return -1;
+  return tb - ta;
+}
+
+function byOldestFirst(a, b) {
+  const ta = getLastReviewed(a);
+  const tb = getLastReviewed(b);
+  if (ta === null && tb === null) return 0;
+  if (ta === null) return 1;
+  if (tb === null) return -1;
+  return ta - tb;
 }
 
 
@@ -285,9 +310,26 @@ const counterEl = document.getElementById('card-counter');
 let cardsEls = [];         // .card-slot элементы в порядке отображения
 let isAnimating = false;   // защита от двойного переключения
 
-function render() {
+function resetCardToDefault(index) {
+  const slot = cardsEls[index];
+  if (!slot) return;
+  const cardEl = slot.querySelector('.card');
+  if (!cardEl) return;
+  const cardId = cardEl.dataset.cardId;
+  const ui = getUi(cardId);
+  if (!ui.flipped && ui.view === 'phrases') return;
+  ui.flipped = false;
+  ui.view = 'phrases';
+  const card = state.cards.find(c => c.id === cardId);
+  if (card) {
+    renderBody(cardEl, card);
+    updateViewButtons(cardEl, card);
+  }
+}
+
+function render(resetPosition = false) {
   const visible = getVisibleCards();
-  const prevId = getCurrentCardId();
+  const prevId = resetPosition ? null : getCurrentCardId();
 
   container.innerHTML = '';
   cardsEls = [];
@@ -310,7 +352,6 @@ function render() {
     cardsEls.push(slot);
   }
 
-  // Восстановление позиции: по id, если карточка ещё есть, иначе в начало
   let idx = 0;
   if (prevId) {
     const found = visible.findIndex(c => c.id === prevId);
@@ -319,6 +360,7 @@ function render() {
   state.currentIndex = idx;
   scrollToIndex(idx, false);
   updateCounter(idx + 1, cardsEls.length);
+  resetCardToDefault(idx);
 }
 
 function getCurrentCardId() {
@@ -559,9 +601,11 @@ function goToIndex(index, smooth = true) {
   if (cardsEls.length === 0) return;
   const clamped = Math.max(0, Math.min(cardsEls.length - 1, index));
   if (clamped === state.currentIndex && smooth) return;
+  const prev = state.currentIndex;
   state.currentIndex = clamped;
   scrollToIndex(clamped, smooth);
   updateCounter(clamped + 1, cardsEls.length);
+  if (clamped !== prev) resetCardToDefault(clamped);
 }
 
 function goBy(delta) {
@@ -622,6 +666,7 @@ container.addEventListener('scroll', () => {
     if (best !== state.currentIndex) {
       state.currentIndex = best;
       updateCounter(best + 1, cardsEls.length);
+      resetCardToDefault(best);
     }
   }, 120);
 }, { passive: true });
@@ -662,6 +707,8 @@ const displayModeEl = document.getElementById('display-mode');
 const filterSectionEl = document.getElementById('filter-section');
 const intervalSelectEl = document.getElementById('interval-select');
 const filterDaysInput = document.getElementById('filter-days');
+const reviewTimeSectionEl = document.getElementById('review-time-section');
+const reviewTimeOrderEl = document.getElementById('review-time-order');
 
 function resetDaysSubmode() {
   state.intervalKey = null;
@@ -676,12 +723,23 @@ displayModeEl.addEventListener('change', (e) => {
 
   if (mode === 'days') {
     filterSectionEl.hidden = false;
+    reviewTimeSectionEl.hidden = true;
+    resetDaysSubmode();
+  } else if (mode === 'review-time') {
+    filterSectionEl.hidden = true;
+    reviewTimeSectionEl.hidden = false;
     resetDaysSubmode();
   } else {
     filterSectionEl.hidden = true;
+    reviewTimeSectionEl.hidden = true;
     resetDaysSubmode();
   }
-  render();
+  render(true);
+});
+
+reviewTimeOrderEl.addEventListener('change', (e) => {
+  state.reviewTimeOrder = e.target.value;
+  render(true);
 });
 
 intervalSelectEl.addEventListener('change', (e) => {
@@ -693,7 +751,7 @@ intervalSelectEl.addEventListener('change', (e) => {
     state.filterDays = null;
     filterDaysInput.value = '';
   }
-  render();
+  render(true);
 });
 
 document.getElementById('btn-apply-filter').addEventListener('click', () => {
@@ -705,7 +763,7 @@ document.getElementById('btn-apply-filter').addEventListener('click', () => {
     state.intervalKey = null;
     intervalSelectEl.value = '';
   }
-  render();
+  render(true);
 });
 
 document.getElementById('btn-home').addEventListener('click', () => {
@@ -715,7 +773,7 @@ document.getElementById('btn-home').addEventListener('click', () => {
 document.getElementById('btn-clear-meta').addEventListener('click', () => {
   if (confirm('Удалить всю метаинформацию о повторениях?')) {
     clearAllMeta();
-    render();
+    render(true);
   }
 });
 
@@ -733,13 +791,15 @@ async function loadCards() {
 
   displayModeEl.value = state.displayMode;
   filterSectionEl.hidden = true;
+  reviewTimeSectionEl.hidden = true;
+  reviewTimeOrderEl.value = state.reviewTimeOrder;
 
   try {
     const res = await fetch(CARDS_URL);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     state.cards = Array.isArray(data.card) ? data.card : [];
-    render();
+    render(true);
   } catch (e) {
     console.error('Ошибка загрузки карточек:', e);
     container.innerHTML = '<div class="empty-state">Не удалось загрузить карточки</div>';
