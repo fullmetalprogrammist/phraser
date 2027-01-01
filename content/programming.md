@@ -130,6 +130,7 @@ title: "Программирование"
 
 - :id: 01a28827-b1f9-73bc-9e45-5a9d7f1b28de, en-ru, en
 - :globe_with_meridians: Timeouts prevent `indefinite blocking` and improve system `resilience`.
+- :ru: Таймауты предотвращают `бессрочную блокировку` и улучшают `устойчивость` системы.
 - :ab: indefinite blocking - бессрочная блокировка
 - :ab: resilience - устойчивость
 > - indefinite blocking - это именно "бессрочная" блокировка, а не "бесконечная". Бесконечная было бы infinite. А тут именно блокирование на неопределенный срок, не обязательно бесконечное.
@@ -149,7 +150,8 @@ title: "Программирование"
 ---
 
 - :id: 01a28827-d31b-75de-9a67-7c1f9b3d4a01, en-ru, en
-- :globe_with_meridians: Virtual threads can offer `dramatic improvements` in throughput.
+- :globe_with_meridians: Virtual threads `can offer` `dramatic improvements` in throughput.
+- :ru: Виртуальные потоки `могут дать` `разительное улучшение` пропускной способности.
 - :ab: dramatic improvements - разительные улучшения
 
 
@@ -158,7 +160,11 @@ title: "Программирование"
 
 - :id: 01a28827-e42c-76ef-8b78-8d2a0c4e5b12, en-ru, en
 - :globe_with_meridians: The practical `implications`.
-- :ab: implications - последствия
+- :ru: Практические `последствия`.
+
+> - implications - "последствия", обычно во множественном числе
+> - "What are the implications of this decision?" - каковы последствия этого решения?
+> - "The implications for the economy are huge" - последствия для экономики огромны
 
 
 
@@ -174,7 +180,12 @@ title: "Программирование"
 
 - :id: 01a28828-064e-7801-8d9a-0f4c2e6a7d34, en-ru, en
 - :globe_with_meridians: This is an important `caveat`.
-- :ab: caveat - предостережение
+- :ru: Это важная оговорка.
+> - caveat - это "оговорка" в значении "уточнение, предостережение, нюанс, деталь, тонкость, условие".
+> - "The contract has a caveat: payment is due within 30 days" - в договоре есть условие
+> - "I agree, with one caveat" - я согласен, но с одной оговоркой
+> - "Caveat: results may vary" - предупреждение: результаты могут отличаться
+> - "The only caveat is the price" - единственный нюанс - цена
 
 
 
