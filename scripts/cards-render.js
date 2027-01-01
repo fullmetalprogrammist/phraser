@@ -119,6 +119,14 @@ function speak(text, langCode, btn) {
     return;
   }
 
+  // Повторное нажатие на активную кнопку — остановить озвучку
+  if (btn && currentSpeakBtn === btn) {
+    window.speechSynthesis.cancel();
+    btn.classList.remove('speaking');
+    currentSpeakBtn = null;
+    return;
+  }
+
   window.speechSynthesis.cancel();
 
   const utterance = new SpeechSynthesisUtterance(text);
@@ -140,13 +148,6 @@ function speak(text, langCode, btn) {
   };
 
   window.speechSynthesis.speak(utterance);
-}
-
-if (window.speechSynthesis) {
-  window.speechSynthesis.getVoices();
-  window.speechSynthesis.addEventListener('voiceschanged', () => {
-    window.speechSynthesis.getVoices();
-  });
 }
 
 
