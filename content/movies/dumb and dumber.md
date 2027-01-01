@@ -46,10 +46,10 @@ title: "Dumb and dumber"
 
 
 - :id: 01a2b6992517, en-ru, ru
-- :globe_with_meridians: - So `where are you headed`?
-- :globe_with_meridians: - We `just received` a report that they `were seen` `headed west` on l- towards Colorado.
-- :globe_with_meridians: - You know, `I'm heading up to Aspen` myself.
-- :globe_with_meridians: - A `motorist` saw a pooch about 30 miles back `headed this way`.
+- :globe_with_meridians: So `where are you headed`?
+- :globe_with_meridians: We `just received` a report that they `were seen` `headed west` on l- towards Colorado.
+- :globe_with_meridians: You know, `I'm heading up to Aspen` myself.
+- :globe_with_meridians: A `motorist` saw a pooch about 30 miles back `headed this way`.
 - :ab: `motorist` - автомобилист. Driver - это водитель. Motorist звучит формальнее, для новостей, рапорта, отчета.
 > - `headed` - "направляться", а не просто "ехать".
 > - `headed` и `heading` взаимозаменяемы. "Where are you heading?" или "I'm headed" тоже будет правильно. `headed` больше разговорно типично для США.
