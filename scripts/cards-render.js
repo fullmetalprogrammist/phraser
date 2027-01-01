@@ -204,6 +204,7 @@ const state = {
   intervalKey: null,
   filterDays: null,
   reviewTimeOrder: 'fresh',
+  reverseLang: false,
   ui: new Map(),
   currentIndex: 0,
 };
@@ -231,6 +232,24 @@ function matchesTopicFilter(card, prefix) {
 function getLastReviewed(card) {
   const meta = getMeta(card.id);
   return meta && meta.lastReviewed ? meta.lastReviewed : null;
+}
+
+function byNewestFirst(a, b) {
+  const ta = getLastReviewed(a);
+  const tb = getLastReviewed(b);
+  if (ta === null && tb === null) return 0;
+  if (ta === null) return 1;
+  if (tb === null) return -1;
+  return tb - ta;
+}
+
+function byOldestFirst(a, b) {
+  const ta = getLastReviewed(a);
+  const tb = getLastReviewed(b);
+  if (ta === null && tb === null) return 0;
+  if (ta === null) return 1;
+  if (tb === null) return -1;
+  return ta - tb;
 }
 
 function getVisibleCards() {
@@ -278,24 +297,6 @@ function getVisibleCards() {
   }
 
   return list;
-}
-
-function byNewestFirst(a, b) {
-  const ta = getLastReviewed(a);
-  const tb = getLastReviewed(b);
-  if (ta === null && tb === null) return 0;
-  if (ta === null) return 1;
-  if (tb === null) return -1;
-  return tb - ta;
-}
-
-function byOldestFirst(a, b) {
-  const ta = getLastReviewed(a);
-  const tb = getLastReviewed(b);
-  if (ta === null && tb === null) return 0;
-  if (ta === null) return 1;
-  if (tb === null) return -1;
-  return ta - tb;
 }
 
 
@@ -479,7 +480,9 @@ function renderBody(el, card) {
 
   const initialSide = (lang.default === target) ? target : source;
   const oppositeSide = (initialSide === source) ? target : source;
-  const shown = ui.flipped ? oppositeSide : initialSide;
+  const baseSide = state.reverseLang ? oppositeSide : initialSide;
+  const otherSide = (baseSide === source) ? target : source;
+  const shown = ui.flipped ? otherSide : baseSide;
 
   const phrases = card.phrases || [];
   if (phrases.length === 0) {
@@ -544,7 +547,9 @@ function updateViewButtons(el, card) {
   if (source && target) {
     const initialSide = (lang.default === target) ? target : source;
     const oppositeSide = (initialSide === source) ? target : source;
-    const nextSide = ui.flipped ? initialSide : oppositeSide;
+    const baseSide = state.reverseLang ? oppositeSide : initialSide;
+    const otherSide = (baseSide === source) ? target : source;
+    const nextSide = ui.flipped ? baseSide : otherSide;
     flipBtn.textContent = String(nextSide).toUpperCase();
   }
 
@@ -709,6 +714,7 @@ const intervalSelectEl = document.getElementById('interval-select');
 const filterDaysInput = document.getElementById('filter-days');
 const reviewTimeSectionEl = document.getElementById('review-time-section');
 const reviewTimeOrderEl = document.getElementById('review-time-order');
+const reverseLangBtn = document.getElementById('btn-reverse-lang');
 
 function resetDaysSubmode() {
   state.intervalKey = null;
@@ -766,6 +772,12 @@ document.getElementById('btn-apply-filter').addEventListener('click', () => {
   render(true);
 });
 
+reverseLangBtn.addEventListener('click', () => {
+  state.reverseLang = !state.reverseLang;
+  reverseLangBtn.classList.toggle('active', state.reverseLang);
+  render(true);
+});
+
 document.getElementById('btn-home').addEventListener('click', () => {
   window.location.href = '/phraser/';
 });
@@ -793,6 +805,7 @@ async function loadCards() {
   filterSectionEl.hidden = true;
   reviewTimeSectionEl.hidden = true;
   reviewTimeOrderEl.value = state.reviewTimeOrder;
+  reverseLangBtn.classList.toggle('active', state.reverseLang);
 
   try {
     const res = await fetch(CARDS_URL);

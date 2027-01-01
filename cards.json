@@ -268,14 +268,20 @@
       },
       "phrases": [
         {
-          "en": "All three anomalies can occur, but the first two are the most common and <b>the most challenging</b>.",
-          "ru": ""
+          "en": "All three anomalies can <b>occur</b>, but the first two are the <b>most common</b> and <b>the most challenging</b>.",
+          "ru": "Могут <b>происходить</b> все три аномалии, но первые две - <b>самые распространенные</b> и <b>самые сложные</b>."
         }
       ],
       "dictionary": [
+        "occur - происходить / иметь место",
+        "the most common - самые распространенные",
         "the most challenging - самые сложные"
       ],
-      "commentary": []
+      "commentary": [
+        "happen - это больше житейско-бытовое \"случилось\". Например, \"Вчера со мной такая фигня случилась: иду я, значит, домой и тут...\"",
+        "occur - это больше официальное, книжно-журнально-новостное \"произошло\". Например, \"В штате Флорида произошло наводнение\" - \"A flood occurred in the state of Florida\". Здесь happen в газете не напишут. Или \"В результате аварии произошло отключение света в трех многоквартирных домах\".",
+        "happen всегда используется в вопросе к человеку - \"Что с тобой / вами случилось?\" - \"What happened to you?\", здесь occur не используется никогда."
+      ]
     },
     {
       "id": "01a28826-e95f-7d61-8e3f-4b8e6a0c1d23",

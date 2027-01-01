@@ -6,7 +6,7 @@ title: "Программирование"
 
 - :id: 01a27fa9-2309-7c3e-8a1b-2f6d4e8c9a01, en-ru, en
 - :globe_with_meridians: When an anomaly occurs, the `outcome` of executing sagas concurrently is different if they were executed `serially`.
-- :ru: Когда возникает аномалия, результат конкурентного выполнения саг не такой, как если бы они выполнялись последовательно.
+- :ru: Когда возникает аномалия, `результат` конкурентного выполнения саг не такой, как если бы они выполнялись `последовательно`.
 - :ab: outcome - результат / исход
 - :ab: serially - последовательно
 
@@ -17,8 +17,15 @@ title: "Программирование"
 
 
 - :id: 01a28826-a72d-7b4f-9c2e-3a7d5f9b0c12, en-ru, en
-- :globe_with_meridians: All three anomalies can occur, but the first two are the most common and `the most challenging`.
+- :globe_with_meridians: All three anomalies can `occur`, but the first two are the `most common` and `the most challenging`.
+- :ru: Могут `происходить` все три аномалии, но первые две - `самые распространенные` и `самые сложные`.
+- :ab: occur - происходить / иметь место
+- :ab: the most common - самые распространенные
 - :ab: the most challenging - самые сложные
+
+> - happen - это больше житейско-бытовое "случилось". Например, "Вчера со мной такая фигня случилась: иду я, значит, домой и тут..."
+> - occur - это больше официальное, книжно-журнально-новостное "произошло". Например, "В штате Флорида произошло наводнение" - "A flood occurred in the state of Florida". Здесь happen в газете не напишут. Или "В результате аварии произошло отключение света в трех многоквартирных домах".
+> - happen всегда используется в вопросе к человеку - "Что с тобой / вами случилось?" - "What happened to you?", здесь occur не используется никогда.
 
 
 
